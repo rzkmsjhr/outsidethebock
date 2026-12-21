@@ -8,6 +8,7 @@
 | [`SEO.md`](SEO.md) | SEO and GEO: env vars, sitemap, robots, JSON-LD, llms.txt, redirects, GA4, CookieYes, Search Console, launch checklist. |
 | [`BLOG.md`](BLOG.md) | The example blog: the Keystatic posts collection, routes, drafts, RSS, and article SEO. |
 | [`SECURITY.md`](SECURITY.md) | Security: CMS gate on live sites, API hardening, Turnstile, security headers and CSP, secret scanning and CI. |
+| [`CLOUDFLARE.md`](CLOUDFLARE.md) | Hosting the live site on Cloudflare: deploy steps, domain, limits, what doesn't run there. |
 | [`AGENCY_STANDARDS.md`](AGENCY_STANDARDS.md) | Team SOP: Git branching, staging vs. production, the section workflow, multi-page rules, and client handoff. |
 | [`START_FROM_SCRATCH.md`](START_FROM_SCRATCH.md) | Wiping the demo content and starting a new client project. |
 | [`GEMINI_PROMPTING_GUIDE.md`](GEMINI_PROMPTING_GUIDE.md) | Prompting the AI Copilot, section schemas, and sample prompts. |

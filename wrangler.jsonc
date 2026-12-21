@@ -1,0 +1,14 @@
+// Cloudflare hosting. Guide: docs/CLOUDFLARE.md
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "outside-the-bock",
+  "compatibility_date": "2026-12-01",
+  // Runs only for the slider videos, so they also play in Safari.
+  "main": "cloudflare/worker.ts",
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
+    "run_worker_first": ["/reels/*"],
+    "not_found_handling": "404-page"
+  }
+}

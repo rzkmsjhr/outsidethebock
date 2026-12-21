@@ -41,6 +41,8 @@ The default package manager is **npm** (`package-lock.json` is the committed loc
 | `npm run check` | Type checks the project (`astro check`) | Run before every pull request; CI runs it with the build |
 | `npm run hooks:install` | Turns on the gitleaks pre-commit secret scan | Once per clone; needs gitleaks installed (`docs/SECURITY.md`) |
 | `npm run preview` | Previews the compiled production build locally | Tests the production build before deployment |
+| `npm run preview:cloudflare` | Builds the site and runs it locally the way Cloudflare does | See `docs/CLOUDFLARE.md` |
+| `npm run deploy` | Builds the site and puts it live on Cloudflare | Needs `npx wrangler login` once |
 | `npm run make:section <name>` | **Scaffolds a new modular section** | Generates component + prints Keystatic, renderer & AI schemas |
 | `npm run reset:blank` | **Wipes demo & resets to blank canvas** | Prepares clean boilerplate for a new client project |
 | `npm run ai:prompt "<prompt>"` | Prompts the AI provider to modify content & layouts | `npm run ai:prompt "Move stats above services"` |

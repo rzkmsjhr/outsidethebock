@@ -3,8 +3,8 @@
  * prerendered HTML page into _headers.json. @astrojs/node serves them when
  * `staticHeaders: true` is set on the adapter.
  *
- * On other hosts, convert _headers.json to the host's format (Netlify/Cloudflare
- * `_headers`, `vercel.json` headers) or put the same headers on the reverse proxy.
+ * cloudflare-files.ts turns _headers.json into Cloudflare's `_headers`. On other hosts,
+ * convert it to the host's format or put the same headers on the reverse proxy.
  */
 import fs from 'node:fs';
 import path from 'node:path';

@@ -117,7 +117,9 @@ The **CMS** gets a minimal CSP (`frame-ancestors 'none'; base-uri 'self'; object
 
 **Adding a third-party script** (chat widget, map, pixel): add its hosts in `src/lib/security/headers.ts` behind an env flag, as GA and CookieYes are. Inline snippets are hashed automatically. Check the browser console for CSP violations after deploying.
 
-**Other hosts:** on Netlify, Vercel, or Cloudflare, or behind Nginx, convert `dist/_headers.json` to that platform's header config, or set the same headers on the proxy.
+**Cloudflare:** `src/integrations/cloudflare-files.ts` turns `dist/_headers.json` into Cloudflare's `_headers` file at build time (`docs/CLOUDFLARE.md`).
+
+**Other hosts:** on Netlify or Vercel, or behind Nginx, convert `dist/_headers.json` to that platform's header config, or set the same headers on the proxy.
 
 **Verify:** run [securityheaders.com](https://securityheaders.com) on the deployed URL (target: A). Then open DevTools → Console on home, an inner page, and with the cookie banner open: there should be no CSP violations.
 

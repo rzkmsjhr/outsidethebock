@@ -16,6 +16,8 @@ npm run build                  # Production build verification (@astrojs/node)
 npm run check                  # Type check (astro check); CI runs it with the build
 npm run hooks:install          # Turn on the gitleaks pre-commit secret scan (once per clone)
 npm run preview                # Preview production build locally
+npm run preview:cloudflare     # Build and run locally in Cloudflare's runtime
+npm run deploy                 # Build and deploy to Cloudflare (live site; only when asked)
 npm run make:section <name>    # Scaffold a new modular section component + print schema integrations
 npm run reset:blank            # Wipe agency demo content & reset to blank canvas
 npm run ai:prompt "<prompt>"   # Prompt the AI provider to reorder/modify content and layout
@@ -57,6 +59,7 @@ npm run ai:list                # List all pages and their active sections
    - Content pages (`index.astro`, `[...slug].astro`) are prerendered at build time from `src/content/pages/*.json`. Content changes on production go live on the next build.
    - Only routes that must run per request opt out with `export const prerender = false` (`/api/*`, Keystatic's injected `/keystatic` and `/api/keystatic`). Do not add `prerender = false` to content pages.
    - When `ENABLE_AI_COPILOT="true"` at build time (staging), the content pages are switched to on-demand rendering automatically so Copilot/Keystatic edits show without a rebuild.
+   - The live site is hosted on Cloudflare as static files (`docs/CLOUDFLARE.md`). `/api/*` and Keystatic do not run there.
 
 7. **Blog** (full guide in `docs/BLOG.md`):
    - Posts are `src/content/posts/<slug>.mdoc` (Keystatic collection `posts`, schema in `src/lib/cms/blog-schema.ts`). Read them only through `src/lib/blog.ts`, which applies the draft and sort rules.

@@ -8,6 +8,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import staticSecurityHeaders from './src/integrations/static-headers.ts';
 import obfuscateClasses from './src/integrations/obfuscate-classes.ts';
+import cloudflareFiles from './src/integrations/cloudflare-files.ts';
 
 // Read .env (Node >= 20.12). Real environment variables take precedence.
 try {
@@ -159,6 +160,8 @@ export default defineConfig({
       },
     }),
     staticSecurityHeaders({ production: isProductionBuild, https: !!siteUrl?.startsWith('https:') }),
+    // _headers and _redirects for Cloudflare. Not on staging: its pages need a Node server.
+    cloudflareFiles({ enabled: !copilotEnabled }),
     sitemap({
       filter: (page) => {
         const path = new URL(page).pathname.replace(/\/$/, '') || '/';
