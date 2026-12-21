@@ -1,0 +1,54 @@
+{
+  "title": "Trade-fair content: reels, interviews and aftermovies | Outside The Bock",
+  "description": "We film your trade fair: interviews, reels, photography and an aftermovie from the fair floor. Same-day or next-day delivery on request.",
+  "seo": { "schemaType": "WebPage", "ogImage": "", "noindex": false, "faqs": [] },
+  "sections": [
+    {
+      "discriminant": "hero",
+      "value": {
+        "lines": ["We film", "your trade", "fair"],
+        "intro": "You talk to the people at your stand. We make sure everyone who stayed home sees it too.",
+        "ctaText": "Book us for a fair",
+        "ctaLink": "#contact",
+        "secondaryText": "See what you get",
+        "secondaryLink": "#deliverables",
+        "frames": [
+          { "image": "/src/assets/pages/trade-fairs/mastersexpo-interview.jpg", "alt": "Interview with Rob Heilbron in a dinner jacket on the floor of MastersExpo" }
+        ]
+      }
+    },
+    {
+      "discriminant": "proof",
+      "value": {
+        "heading": "What one fair [did]",
+        "intro": "At MastersExpo we interviewed Rob Heilbron. No script, and it went off the rails.",
+        "items": [
+          { "title": "Rob Heilbron at MastersExpo", "views": 2500000, "text": "One of those videos you have to see to believe.", "link": "https://www.instagram.com/p/DEpYmhUoGRe/" }
+        ]
+      }
+    },
+    {
+      "discriminant": "deliverables",
+      "value": {
+        "heading": "What you [get]",
+        "items": [
+          { "title": "Interviews", "text": "With your team, your guests and the visitors who stop at your stand." },
+          { "title": "Reels", "text": "Short vertical videos, cut for the channels you use." },
+          { "title": "Aftermovie", "text": "One film of the whole event, for your site and your next invitation." },
+          { "title": "Photography", "text": "Your stand, your product and the people around it." },
+          { "title": "Fast delivery", "text": "Same day or next day, if you ask for it when you book." }
+        ],
+        "image": "/src/assets/pages/trade-fairs/gassan-event.jpg",
+        "alt": "Guests laughing around a table at a Gassan event"
+      }
+    },
+    {
+      "discriminant": "contact",
+      "value": {
+        "heading": "Which fair is [next]?",
+        "intro": "Give us the name of the fair and the dates. We will tell you what we can film.",
+        "defaultNeed": "fair"
+      }
+    }
+  ]
+}

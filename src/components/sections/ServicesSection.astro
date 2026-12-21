@@ -1,97 +1,65 @@
 ---
 import Section from '../atoms/Section.astro';
-import Badge from '../atoms/Badge.astro';
 import Heading from '../atoms/Heading.astro';
 import Text from '../atoms/Text.astro';
-import Card from '../molecules/Card.astro';
-import LabeledValue from '../molecules/LabeledValue.astro';
-import SectionHeader from '../molecules/SectionHeader.astro';
+import Media from '../atoms/Media.astro';
+import BreakoutText from '../atoms/BreakoutText.astro';
 
-interface ServiceItem {
+interface Item {
   title: string;
-  summary: string;
-  tag?: string;
-  deliverables?: string;
+  summary?: string;
+  points?: string[];
+  image?: string | null;
+  alt?: string;
+  tone?: 'white' | 'ink' | 'grey';
 }
-
 interface Props {
-  tagline?: string;
-  heading: string;
-  description?: string;
-  layout?: 'grid-3' | 'grid-2' | 'stacked';
-  items?: ServiceItem[];
+  heading?: string;
+  intro?: string;
+  items?: Item[];
 }
 
-const {
-  tagline = 'Core Capabilities',
-  heading = 'Services designed for scale and velocity',
-  description = 'From full-scale web product development to modular design systems, we build foundations that endure.',
-  layout = 'grid-3',
-  items = [
-    {
-      title: 'Digital Experience & Web Apps',
-      summary: 'High-speed websites and applications engineered with modern static, SSR, and edge architectures.',
-      tag: 'Engineering',
-      deliverables: 'Astro, React, TypeScript, Core Web Vitals 95+',
-    },
-    {
-      title: 'CMS & Content Modeling',
-      summary: 'Clean Keystatic setups that give editors complete creative control without developer friction.',
-      tag: 'CMS Architecture',
-      deliverables: 'Git-backed storage, structured blocks, visual admin',
-    },
-    {
-      title: 'AI Copilot Integration',
-      summary: 'Prompt-driven workflows that allow non-technical teams to reshape layouts and content dynamically.',
-      tag: 'Automation',
-      deliverables: 'Gemini 2.5 API, structured schemas, CLI copilot',
-    },
-  ],
-} = Astro.props;
+const { heading, intro, items = [] } = Astro.props;
+const tones = {
+  white: 'bg-neutral-100 text-neutral-900',
+  ink: 'bg-neutral-900 text-white',
+  grey: 'bg-neutral-300 text-neutral-900',
+};
+const tilts = ['-1.1deg', '0.9deg', '-0.6deg', '0deg'];
 ---
 
-<Section id="services" tone="muted">
-  <SectionHeader eyebrow={tagline} heading={heading} description={description} />
-
-  {layout === 'stacked' ? (
-    <Card padding="none" class="divide-y divide-neutral-200 overflow-hidden">
-      {items.map((item, idx) => (
-        <div class="p-6 sm:p-8 flex flex-col md:flex-row md:items-start justify-between gap-6 hover:bg-neutral-50/50 transition-colors">
-          <div class="md:max-w-md">
-            <div class="flex items-center gap-3 mb-2">
-              <span class="text-xs font-mono font-bold text-neutral-400">0{idx + 1}</span>
-              {item.tag && <Badge>{item.tag}</Badge>}
-            </div>
-            <Heading as="h3" size="md" class="mb-2">{item.title}</Heading>
-            <Text size="sm">{item.summary}</Text>
-          </div>
-          {item.deliverables && (
-            <LabeledValue label="Deliverables" mono class="md:text-right border-t md:border-t-0 pt-4 md:pt-0 border-neutral-100">
-              {item.deliverables}
-            </LabeledValue>
-          )}
-        </div>
-      ))}
-    </Card>
-  ) : (
-    <div class:list={['grid grid-cols-1 gap-8', layout === 'grid-2' ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3']}>
-      {items.map((item, idx) => (
-        <Card interactive class="flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-5">
-              <span class="text-xs font-mono font-bold text-neutral-400">0{idx + 1}</span>
-              {item.tag && <Badge>{item.tag}</Badge>}
-            </div>
-            <Heading as="h3" size="md" class="mb-3">{item.title}</Heading>
-            <Text size="sm" class="mb-6">{item.summary}</Text>
-          </div>
-          {item.deliverables && (
-            <LabeledValue label="Scope" mono class="pt-4 border-t border-neutral-100">
-              {item.deliverables}
-            </LabeledValue>
-          )}
-        </Card>
-      ))}
+{items.length > 0 && (
+  <Section id="services" tone="white">
+    <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+      {heading && <Heading size="2xl" class="lg:col-span-8"><BreakoutText text={heading} /></Heading>}
+      {intro && <Text size="lead" tone="default" class="text-pretty lg:col-span-4">{intro}</Text>}
     </div>
-  )}
-</Section>
+
+    <ul class="mt-14 space-y-6 lg:mt-20 lg:space-y-[18vh]">
+      {items.map((item, i) => (
+        <li
+          data-stack
+          style={`--i: ${i}; --tilt: ${tilts[i % tilts.length]}`}
+          class:list={['grid lg:min-h-[32rem] lg:grid-cols-12', tones[item.tone ?? 'white']]}
+        >
+          <div class="flex flex-col justify-between gap-10 p-6 sm:p-10 lg:col-span-8 lg:p-12">
+            <Heading as="h3" size="lg" tone="inherit" class="text-balance">{item.title}</Heading>
+            <div class="grid gap-8 sm:grid-cols-2 sm:items-end">
+              {item.summary && <Text size="lead" tone="inherit" class="text-pretty">{item.summary}</Text>}
+              {item.points && item.points.length > 0 && (
+                <ul class="text-lg">
+                  {item.points.map((point) => <li class="border-t border-current/25 py-2.5">{point}</li>)}
+                </ul>
+              )}
+            </div>
+          </div>
+          {item.image && (
+            <div class="relative min-h-72 overflow-hidden lg:col-span-4">
+              <Media src={item.image} alt={item.alt ?? ''} sizes="(min-width: 1024px) 33vw, 92vw" class="absolute inset-0 size-full object-cover object-[50%_30%]" />
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+  </Section>
+)}

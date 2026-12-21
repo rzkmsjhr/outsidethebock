@@ -3,6 +3,8 @@
 ## Project Overview
 This repository is an agency standard starter for client websites using **Astro 7 (static output, Node adapter for on-demand routes)**, **Keystatic CMS (Git-backed)**, **Tailwind CSS v4**, and an **AI Copilot** (Google Gemini or Anthropic Claude, chosen with `AI_PROVIDER`).
 
+It has been set up for one client, **Outside The Bock**. `npm run reset:blank` wipes this client's content: do not run it here.
+
 ---
 
 ## Custom Commands
@@ -58,10 +60,12 @@ npm run ai:list                # List all pages and their active sections
 
 7. **Blog** (full guide in `docs/BLOG.md`):
    - Posts are `src/content/posts/<slug>.mdoc` (Keystatic collection `posts`, schema in `src/lib/cms/blog-schema.ts`). Read them only through `src/lib/blog.ts`, which applies the draft and sort rules.
+   - The blog is switched off for this client: the routes sit in `src/pages/_blog`, which Astro ignores. Rename it to `src/pages/blog` to turn it on.
    - Drafts must never reach a production build, the sitemap, RSS, or llms.txt.
 
 8. **Page Content Mutations**:
    - To change page structure or copy programmatically, edit `src/content/pages/<slug>.json` directly or use `npm run ai:prompt` (`scripts/ai-assistant.mjs`).
+   - Client cases are `src/content/cases/<slug>.json` (Keystatic collection `cases`), rendered by `src/pages/work/[slug].astro`. View counts, results and quotes come from the client: never invent or round them up.
    - Never break the `discriminant` / `value` structure expected by `SectionRenderer.astro`.
 
 9. **Design Standard & Atomic Components** (full rules in `DESIGN.md`, read it before UI work):

@@ -1,13 +1,14 @@
 {
-  "slug": "contact",
-  "title": "Contact",
-  "description": "Contact",
+  "title": "Plan a shoot | Outside The Bock",
+  "description": "Tell us what you want filmed: a trade fair, an event, a shoot or your monthly social media.",
+  "seo": { "schemaType": "ContactPage", "ogImage": "", "noindex": false, "faqs": [] },
   "sections": [
     {
-      "discriminant": "hero",
+      "discriminant": "contact",
       "value": {
-        "title": "Contact",
-        "layout": "split-right"
+        "heading": "This space is [yours]",
+        "intro": "Tell us what you want filmed. Two sentences is enough to start.",
+        "defaultNeed": "fair"
       }
     }
   ]

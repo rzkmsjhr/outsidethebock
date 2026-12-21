@@ -1,0 +1,49 @@
+---
+/**
+ * Atom: a responsive image from a CMS path. Renders nothing when the image is missing.
+ * `eager` is for images visible on load; `priority` for the single most important one.
+ */
+import { Image } from 'astro:assets';
+import { resolveImage } from '../../lib/media';
+
+interface Props {
+  src: string | null | undefined;
+  alt: string;
+  sizes?: string;
+  widths?: number[];
+  eager?: boolean;
+  priority?: boolean;
+  class?: string;
+  style?: string;
+  [data: `data-${string}`]: unknown;
+}
+
+const {
+  src,
+  alt,
+  sizes = '100vw',
+  widths = [360, 540, 720, 1080, 1440],
+  eager = false,
+  priority = false,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const image = resolveImage(src);
+const usable = image ? [...new Set([...widths.filter((w) => w < image.width), image.width])] : [];
+---
+
+{image && (
+  <Image
+    src={image}
+    alt={alt}
+    widths={usable}
+    sizes={sizes}
+    quality={76}
+    loading={eager || priority ? 'eager' : 'lazy'}
+    decoding={priority ? 'sync' : 'async'}
+    fetchpriority={priority ? 'high' : undefined}
+    class={className}
+    {...rest}
+  />
+)}

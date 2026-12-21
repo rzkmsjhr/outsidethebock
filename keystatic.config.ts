@@ -18,6 +18,27 @@ const repoOwner = getEnvVar('KEYSTATIC_REPO_OWNER');
 const repoName = getEnvVar('KEYSTATIC_REPO_NAME');
 const cloudProject = getEnvVar('KEYSTATIC_CLOUD_PROJECT');
 
+const BRACKETS = 'Put [square brackets] around the one word that should break out wide.';
+
+/** Images live in src/assets so Astro can resize them. Read them with the Media atom. */
+const image = (label: string, folder: 'pages' | 'cases', description?: string) =>
+  fields.image({
+    label,
+    description,
+    directory: `src/assets/${folder}`,
+    publicPath: `/src/assets/${folder}/`,
+  });
+
+const alt = (label = 'Image description') =>
+  fields.text({ label, description: 'What is in the photo, for people who cannot see it and for Google.' });
+
+const NEED_OPTIONS = [
+  { label: 'Trade fair or event', value: 'fair' },
+  { label: 'Monthly social media', value: 'social' },
+  { label: 'Shoot or production', value: 'shoot' },
+  { label: 'Something else', value: 'other' },
+] as const;
+
 export default config({
   storage:
     storageMode === 'github' && repoOwner && repoName
@@ -28,13 +49,17 @@ export default config({
           repo: `${repoOwner}/${repoName}` as `${string}/${string}`,
         }
       : storageMode === 'cloud'
-      ? {
-          kind: 'cloud',
-        }
-      : {
-          kind: 'local',
-        },
+        ? { kind: 'cloud' }
+        : { kind: 'local' },
   ...(cloudProject ? { cloud: { project: cloudProject } } : {}),
+  ui: {
+    brand: { name: 'Outside The Bock' },
+    // The blog is switched off (src/pages/_blog), so its screens stay out of the menu.
+    navigation: {
+      Content: ['pages', 'cases'],
+      Settings: ['siteSettings', 'navigation', 'redirects'],
+    },
+  },
   collections: {
     pages: collection({
       label: 'Pages',
@@ -42,14 +67,13 @@ export default config({
       path: 'src/content/pages/*',
       format: { data: 'json' },
       schema: {
-        slug: fields.slug({ name: { label: 'Slug' } }),
+        slug: fields.slug({ name: { label: 'Page name', description: 'Optional. Only shown here in the CMS.' }, slug: { label: 'Page address', description: 'The part after the slash in the URL.' } }),
         title: fields.text({ label: 'Page Title', validation: { isRequired: true } }),
         description: fields.text({ label: 'Meta Description', multiline: true }),
         seo: fields.object(
           {
             schemaType: fields.select({
               label: 'Page Type (structured data)',
-              description: 'The schema.org type search engines see for this page.',
               options: [
                 { label: 'Web Page', value: 'WebPage' },
                 { label: 'About Page', value: 'AboutPage' },
@@ -59,288 +83,304 @@ export default config({
               ],
               defaultValue: 'WebPage',
             }),
-            ogImage: fields.text({
-              label: 'Social Share Image',
-              description: 'Path or URL of a 1200×630 image, e.g. /og/about.png. Leave empty to use the site default.',
-            }),
-            noindex: fields.checkbox({
-              label: 'Hide from search engines',
-              description: 'Adds noindex and leaves the page out of the sitemap and llms.txt.',
-              defaultValue: false,
-            }),
+            ogImage: fields.text({ label: 'Social Share Image' }),
+            noindex: fields.checkbox({ label: 'Hide from search engines', defaultValue: false }),
             faqs: fields.array(
               fields.object({
                 question: fields.text({ label: 'Question' }),
                 answer: fields.text({ label: 'Answer', multiline: true }),
               }),
-              {
-                label: 'FAQ structured data',
-                description: 'Questions and answers that appear on this page. Output as FAQPage JSON-LD.',
-                itemLabel: (props) => props.fields.question.value || 'Question',
-              }
+              { label: 'FAQ structured data', itemLabel: (props) => props.fields.question.value || 'Question' },
             ),
           },
-          { label: 'SEO & Structured Data' }
+          { label: 'SEO & Structured Data' },
         ),
         sections: fields.blocks(
           {
             hero: {
-              label: 'Hero Section',
+              label: 'Hero',
+              itemLabel: (props) => `Hero: ${props.fields.lines.elements.map((l) => l.value).join(' ')}`,
               schema: fields.object({
-                kicker: fields.text({ label: 'Kicker / Eyebrow' }),
-                title: fields.text({ label: 'Headline', validation: { isRequired: true } }),
-                highlightWord: fields.text({ label: 'Accent Phrase' }),
-                subtitle: fields.text({ label: 'Subtitle', multiline: true }),
-                layout: fields.select({
-                  label: 'Layout Variant',
-                  options: [
-                    { label: 'Split Content (Text Left, Visual Right)', value: 'split-right' },
-                    { label: 'Split Content (Visual Left, Text Right)', value: 'split-left' },
-                    { label: 'Centered Hero', value: 'centered' },
-                    { label: 'Minimal Editorial', value: 'minimal' },
-                  ],
-                  defaultValue: 'split-right',
+                lines: fields.array(fields.text({ label: 'Line' }), {
+                  label: 'Headline lines',
+                  description: 'Two to four short lines. Each one is stretched to fill the width.',
+                  itemLabel: (props) => props.value || 'Line',
                 }),
-                badgeText: fields.text({ label: 'Badge Text' }),
-                primaryCtaText: fields.text({ label: 'Primary CTA Text' }),
-                primaryCtaLink: fields.text({ label: 'Primary CTA Link' }),
-                secondaryCtaText: fields.text({ label: 'Secondary CTA Text' }),
-                secondaryCtaLink: fields.text({ label: 'Secondary CTA Link' }),
-                featuredMetricNumber: fields.text({ label: 'Key Metric Number (e.g. 99.4%)' }),
-                featuredMetricLabel: fields.text({ label: 'Key Metric Label' }),
+                intro: fields.text({ label: 'Intro', multiline: true }),
+                ctaText: fields.text({ label: 'Button text' }),
+                ctaLink: fields.text({ label: 'Button link' }),
+                secondaryText: fields.text({ label: 'Second link text' }),
+                secondaryLink: fields.text({ label: 'Second link' }),
+                frames: fields.array(fields.object({ image: image('Photo', 'pages'), alt: alt() }), {
+                  label: 'Photos',
+                  description: 'The hero cuts through these once and stops on the last one.',
+                  itemLabel: (props) => props.fields.alt.value || 'Photo',
+                }),
               }),
             },
-            services: {
-              label: 'Services Section',
+            proof: {
+              label: 'Proof: view counts',
               schema: fields.object({
-                tagline: fields.text({ label: 'Section Tagline' }),
-                heading: fields.text({ label: 'Section Heading', validation: { isRequired: true } }),
-                description: fields.text({ label: 'Description', multiline: true }),
-                layout: fields.select({
-                  label: 'Layout Style',
-                  options: [
-                    { label: '3-Column Grid', value: 'grid-3' },
-                    { label: '2-Column Large Cards', value: 'grid-2' },
-                    { label: 'Stacked List with Deliverables', value: 'stacked' },
-                  ],
-                  defaultValue: 'grid-3',
-                }),
-                items: fields.array(
-                  fields.object({
-                    title: fields.text({ label: 'Service Title' }),
-                    summary: fields.text({ label: 'Summary', multiline: true }),
-                    tag: fields.text({ label: 'Category Tag' }),
-                    deliverables: fields.text({ label: 'Deliverables (comma-separated)' }),
-                  }),
-                  {
-                    label: 'Service Offerings',
-                    itemLabel: (props) => props.fields.title.value || 'Service Item',
-                  }
-                ),
-              }),
-            },
-            features: {
-              label: 'Features / Capabilities',
-              schema: fields.object({
-                tagline: fields.text({ label: 'Tagline' }),
-                heading: fields.text({ label: 'Heading' }),
-                description: fields.text({ label: 'Description', multiline: true }),
-                columns: fields.select({
-                  label: 'Columns',
-                  options: [
-                    { label: '2 Columns', value: '2' },
-                    { label: '3 Columns', value: '3' },
-                    { label: '4 Columns', value: '4' },
-                  ],
-                  defaultValue: '3',
-                }),
+                heading: fields.text({ label: 'Heading', description: BRACKETS }),
+                intro: fields.text({ label: 'Intro', multiline: true }),
                 items: fields.array(
                   fields.object({
                     title: fields.text({ label: 'Title' }),
-                    description: fields.text({ label: 'Description', multiline: true }),
-                    badge: fields.text({ label: 'Optional Badge' }),
+                    views: fields.integer({ label: 'Views', description: 'The full number, e.g. 5300000.' }),
+                    text: fields.text({ label: 'What happened', multiline: true }),
+                    link: fields.url({ label: 'Link to the post' }),
                   }),
-                  {
-                    label: 'Features List',
-                    itemLabel: (props) => props.fields.title.value || 'Feature',
-                  }
+                  { label: 'Videos', itemLabel: (props) => props.fields.title.value || 'Video' },
                 ),
               }),
             },
-            stats: {
-              label: 'Stats / Key Metrics',
+            feed: {
+              label: 'Photo and reel slider',
               schema: fields.object({
-                heading: fields.text({ label: 'Section Heading' }),
-                subtitle: fields.text({ label: 'Subtitle', multiline: true }),
-                layout: fields.select({
-                  label: 'Style Variant',
-                  options: [
-                    { label: 'Dark Surface Contrast', value: 'dark' },
-                    { label: 'Bordered Clean Grid', value: 'bordered' },
-                    { label: 'Minimal Flow', value: 'clean' },
-                  ],
-                  defaultValue: 'bordered',
-                }),
+                heading: fields.text({ label: 'Heading', description: BRACKETS }),
+                linkText: fields.text({ label: 'Link text' }),
+                linkUrl: fields.url({ label: 'Link' }),
                 items: fields.array(
                   fields.object({
-                    value: fields.text({ label: 'Value (e.g. 4.2x)' }),
-                    label: fields.text({ label: 'Metric Name' }),
-                    detail: fields.text({ label: 'Context / Note' }),
+                    image: image('Photo', 'pages', 'A tall photo. For a reel: the cover, shown until the video plays.'),
+                    alt: alt(),
+                    kind: fields.select({
+                      label: 'Type of post',
+                      description: 'Sets the label on the slide: "Watch on Instagram" for a reel, "See on Instagram" for a photo.',
+                      options: [
+                        { label: 'Photo', value: 'photo' },
+                        { label: 'Reel or video', value: 'reel' },
+                      ],
+                      defaultValue: 'photo',
+                    }),
+                    video: fields.file({
+                      label: 'Reel as a video file (optional)',
+                      description:
+                        'The original MP4, not an Instagram link: Instagram does not let its videos play by themselves on other sites. It plays muted, in a loop. Keep it under about 5 MB, for example the best 10 seconds at 720 x 1280.',
+                      directory: 'public/reels',
+                      publicPath: '/reels/',
+                    }),
+                    link: fields.url({ label: 'Link to the Instagram post' }),
                   }),
                   {
-                    label: 'Metrics',
-                    itemLabel: (props) => `${props.fields.value.value}: ${props.fields.label.value}`,
-                  }
+                    label: 'Photos and reels',
+                    description: 'Six or more works best. The row goes round without end.',
+                    itemLabel: (props) => props.fields.alt.value || 'Photo',
+                  },
                 ),
               }),
             },
-            caseStudies: {
-              label: 'Case Studies / Work',
+            spotlight: {
+              label: 'Spotlight (green)',
               schema: fields.object({
-                tagline: fields.text({ label: 'Tagline' }),
-                heading: fields.text({ label: 'Heading' }),
-                subtitle: fields.text({ label: 'Subtitle', multiline: true }),
+                heading: fields.text({ label: 'Heading', description: BRACKETS }),
+                body: fields.text({ label: 'Text', multiline: true }),
+                ctaText: fields.text({ label: 'Button text' }),
+                ctaLink: fields.text({ label: 'Button link' }),
+                image: image('Photo', 'pages', 'A tall photo works best.'),
+                alt: alt(),
+              }),
+            },
+            work: {
+              label: 'Client cases',
+              schema: fields.object({
+                heading: fields.text({ label: 'Heading', description: BRACKETS }),
+                intro: fields.text({ label: 'Intro', multiline: true }),
+              }),
+            },
+            services: {
+              label: 'Services',
+              schema: fields.object({
+                heading: fields.text({ label: 'Heading', description: BRACKETS }),
+                intro: fields.text({ label: 'Intro', multiline: true }),
                 items: fields.array(
                   fields.object({
-                    client: fields.text({ label: 'Client Name' }),
-                    title: fields.text({ label: 'Project Headline' }),
-                    category: fields.text({ label: 'Category' }),
-                    outcome: fields.text({ label: 'Measurable Outcome' }),
-                    link: fields.text({ label: 'Link URL' }),
+                    title: fields.text({ label: 'Title' }),
+                    summary: fields.text({ label: 'Summary', multiline: true }),
+                    points: fields.array(fields.text({ label: 'Point' }), {
+                      label: 'What it includes',
+                      itemLabel: (props) => props.value || 'Point',
+                    }),
+                    image: image('Photo (optional)', 'pages'),
+                    alt: alt(),
+                    tone: fields.select({
+                      label: 'Card colour',
+                      options: [
+                        { label: 'White', value: 'white' },
+                        { label: 'Ink', value: 'ink' },
+                        { label: 'Grey', value: 'grey' },
+                      ],
+                      defaultValue: 'white',
+                    }),
                   }),
-                  {
-                    label: 'Projects',
-                    itemLabel: (props) => `${props.fields.client.value} - ${props.fields.title.value}`,
-                  }
+                  { label: 'Services', itemLabel: (props) => props.fields.title.value || 'Service' },
                 ),
+              }),
+            },
+            deliverables: {
+              label: 'What you get (list)',
+              schema: fields.object({
+                heading: fields.text({ label: 'Heading', description: BRACKETS }),
+                items: fields.array(
+                  fields.object({
+                    title: fields.text({ label: 'Title' }),
+                    text: fields.text({ label: 'Text', multiline: true }),
+                  }),
+                  { label: 'Items', itemLabel: (props) => props.fields.title.value || 'Item' },
+                ),
+                image: image('Photo', 'pages'),
+                alt: alt(),
               }),
             },
             testimonials: {
-              label: 'Testimonials',
+              label: 'Client quotes',
               schema: fields.object({
-                tagline: fields.text({ label: 'Tagline' }),
-                heading: fields.text({ label: 'Heading' }),
+                heading: fields.text({ label: 'Heading', description: BRACKETS }),
                 items: fields.array(
                   fields.object({
-                    quote: fields.text({ label: 'Quote', multiline: true }),
-                    author: fields.text({ label: 'Author Name' }),
-                    role: fields.text({ label: 'Role' }),
+                    quote: fields.text({ label: 'Quote', multiline: true, description: 'Word for word.' }),
+                    author: fields.text({ label: 'Name' }),
                     company: fields.text({ label: 'Company' }),
+                    language: fields.select({
+                      label: 'Language of the quote',
+                      options: [
+                        { label: 'English', value: 'en' },
+                        { label: 'Dutch', value: 'nl' },
+                      ],
+                      defaultValue: 'en',
+                    }),
                   }),
                   {
-                    label: 'Client Quotes',
-                    itemLabel: (props) => `${props.fields.author.value} (${props.fields.company.value})`,
-                  }
+                    label: 'Quotes',
+                    description: 'The first quote is shown large.',
+                    itemLabel: (props) => props.fields.author.value || 'Quote',
+                  },
                 ),
               }),
             },
-            pricing: {
-              label: 'Pricing & Packages',
+            about: {
+              label: 'About',
               schema: fields.object({
-                tagline: fields.text({ label: 'Tagline' }),
-                heading: fields.text({ label: 'Heading' }),
-                subtitle: fields.text({ label: 'Subtitle', multiline: true }),
-                layout: fields.select({
-                  label: 'Layout Style',
-                  options: [
-                    { label: 'Auto (Adapts to items count)', value: 'auto' },
-                    { label: '3-Column Inline Row', value: 'grid-3' },
-                    { label: 'Compact Inline Row', value: 'inline-compact' },
-                    { label: '2-Column Wide Cards', value: 'grid-2' },
-                  ],
-                  defaultValue: 'auto',
-                }),
-                items: fields.array(
-                  fields.object({
-                    name: fields.text({ label: 'Package Name' }),
-                    price: fields.text({ label: 'Price' }),
-                    period: fields.text({ label: 'Billing Period' }),
-                    description: fields.text({ label: 'Description', multiline: true }),
-                    isPopular: fields.checkbox({ label: 'Highlight as Featured' }),
-                    featuresList: fields.text({ label: 'Features (one per line)', multiline: true }),
-                    ctaLabel: fields.text({ label: 'CTA Button Text' }),
-                    ctaLink: fields.text({ label: 'CTA Link' }),
-                  }),
-                  {
-                    label: 'Plans',
-                    itemLabel: (props) => props.fields.name.value || 'Plan',
-                  }
-                ),
+                heading: fields.text({ label: 'Heading', description: BRACKETS }),
+                body: fields.text({ label: 'Text', multiline: true, description: 'Leave an empty line between paragraphs.' }),
+                image: image('Photo', 'pages'),
+                alt: alt(),
               }),
             },
-            ctaBanner: {
-              label: 'CTA Banner',
+            contact: {
+              label: 'Contact form (green)',
               schema: fields.object({
-                heading: fields.text({ label: 'Headline' }),
-                subtitle: fields.text({ label: 'Supporting Pitch', multiline: true }),
-                primaryCtaText: fields.text({ label: 'Primary Button Text' }),
-                primaryCtaLink: fields.text({ label: 'Primary Button Link' }),
-                secondaryCtaText: fields.text({ label: 'Secondary Button Text' }),
-                secondaryCtaLink: fields.text({ label: 'Secondary Button Link' }),
-                position: fields.select({
-                  label: 'Style / Position',
-                  options: [
-                    { label: 'Dark High-Impact Panel', value: 'dark-panel' },
-                    { label: 'Centered Boxed', value: 'centered' },
-                    { label: 'Split Row', value: 'split' },
-                  ],
-                  defaultValue: 'dark-panel',
+                heading: fields.text({ label: 'Heading', description: BRACKETS }),
+                intro: fields.text({ label: 'Intro', multiline: true }),
+                defaultNeed: fields.select({
+                  label: 'Preselected option',
+                  options: [...NEED_OPTIONS],
+                  defaultValue: 'social',
                 }),
               }),
             },
             richText: {
-              label: 'Rich Text / Content Block',
+              label: 'Plain text',
               schema: fields.object({
-                title: fields.text({ label: 'Block Title' }),
-                body: fields.text({ label: 'Body Content (Markdown or Text)', multiline: true }),
-                layoutWidth: fields.select({
-                  label: 'Container Width',
-                  options: [
-                    { label: 'Standard Prose (65ch)', value: 'prose' },
-                    { label: 'Wide Container', value: 'wide' },
-                    { label: 'Full Width', value: 'full' },
-                  ],
-                  defaultValue: 'prose',
-                }),
+                title: fields.text({ label: 'Title' }),
+                body: fields.text({ label: 'Body', multiline: true }),
               }),
             },
           },
-          {
-            label: 'Page Layout Sections (Drag to re-order)',
-          }
+          { label: 'Page Sections' },
         ),
       },
     }),
+
+    cases: collection({
+      label: 'Client cases',
+      slugField: 'name',
+      path: 'src/content/cases/*',
+      format: { data: 'json' },
+      columns: ['name', 'industry'],
+      previewUrl: '/work/{slug}/',
+      schema: {
+        name: fields.slug({ name: { label: 'Client', validation: { isRequired: true } } }),
+        shortName: fields.text({ label: 'Short name', description: 'Used in the big client list. Max. about 20 letters.' }),
+        order: fields.integer({ label: 'Order', description: 'Lowest number comes first.', defaultValue: 10 }),
+        industry: fields.text({ label: 'Industry' }),
+        services: fields.array(fields.text({ label: 'Service' }), {
+          label: 'What we do for them',
+          itemLabel: (props) => props.value || 'Service',
+        }),
+        headline: fields.text({ label: 'Headline', description: BRACKETS, validation: { isRequired: true } }),
+        summary: fields.text({
+          label: 'Summary',
+          description: 'One or two sentences. Also used by Google.',
+          multiline: true,
+          validation: { isRequired: true },
+        }),
+        resultValue: fields.text({ label: 'Result', description: 'A real number, e.g. 400,000+.' }),
+        resultLabel: fields.text({ label: 'What the result means' }),
+        body: fields.text({ label: 'Story', multiline: true, description: 'Leave an empty line between paragraphs.' }),
+        cover: image('Cover photo', 'cases'),
+        coverAlt: alt('Cover photo description'),
+        gallery: fields.array(fields.object({ image: image('Photo', 'cases'), alt: alt() }), {
+          label: 'More photos',
+          itemLabel: (props) => props.fields.alt.value || 'Photo',
+        }),
+        videos: fields.array(
+          fields.object({
+            title: fields.text({ label: 'Title' }),
+            vimeoId: fields.text({ label: 'Vimeo number', description: 'The digits in the Vimeo link.' }),
+            length: fields.text({ label: 'Length, e.g. 1:01' }),
+            portrait: fields.checkbox({ label: 'Vertical video (9:16)', defaultValue: false }),
+            poster: image('Still', 'cases'),
+          }),
+          { label: 'Videos', itemLabel: (props) => props.fields.title.value || 'Video' },
+        ),
+      },
+    }),
+
+    // The blog engine is kept but not published. To turn it on: rename src/pages/_blog
+    // to src/pages/blog and add 'posts' and 'blog' to ui.navigation above.
     posts: postsCollection,
   },
   singletons: {
+    blog: blogSingleton,
     siteSettings: singleton({
-      label: 'Site & Agency Settings',
+      label: 'Site Settings',
       path: 'src/content/settings/site',
       format: { data: 'json' },
       schema: {
-        agencyName: fields.text({ label: 'Agency Name', defaultValue: 'Standard Agency' }),
-        tagline: fields.text({
-          label: 'Tagline',
-          defaultValue: 'Digital systems and bespoke product engineering.',
-        }),
-        contactEmail: fields.text({ label: 'Contact Email', defaultValue: 'hello@standardagency.dev' }),
-        contactPhone: fields.text({ label: 'Phone', defaultValue: '+1 (555) 234-5678' }),
-        location: fields.text({ label: 'Office Location', defaultValue: 'San Francisco & Remote' }),
-        siteDescription: fields.text({
-          label: 'Site Description',
-          description: 'One or two sentences about the business. Used in llms.txt and Organization structured data.',
-          multiline: true,
-        }),
-        defaultOgImage: fields.text({
-          label: 'Default Social Share Image',
-          description: 'Path or URL of a 1200×630 image used when a page has none, e.g. /og-image.png.',
-        }),
+        agencyName: fields.text({ label: 'Website Name', defaultValue: 'Outside The Bock' }),
+        tagline: fields.text({ label: 'Tagline' }),
+        contactEmail: fields.text({ label: 'Contact Email' }),
+        contactPhone: fields.text({ label: 'Phone' }),
+        location: fields.text({ label: 'Address' }),
+        registration: fields.text({ label: 'KvK number' }),
+        siteDescription: fields.text({ label: 'Site Description', multiline: true }),
+        defaultOgImage: fields.text({ label: 'Default Social Share Image' }),
         socialProfiles: fields.array(fields.url({ label: 'Profile URL' }), {
           label: 'Social Profiles',
-          description: 'LinkedIn, Instagram, etc. Output as Organization sameAs links.',
           itemLabel: (props) => props.value || 'Profile',
         }),
+      },
+    }),
+    navigation: singleton({
+      label: 'Navigation',
+      path: 'src/content/settings/navigation',
+      format: { data: 'json' },
+      schema: {
+        links: fields.array(
+          fields.object({
+            label: fields.text({ label: 'Label' }),
+            href: fields.text({ label: 'Link' }),
+          }),
+          { label: 'Menu links', itemLabel: (props) => props.fields.label.value || 'Link' },
+        ),
+        ctaButton: fields.object(
+          {
+            label: fields.text({ label: 'Label' }),
+            href: fields.text({ label: 'Link' }),
+          },
+          { label: 'Button' },
+        ),
       },
     }),
     redirects: singleton({
@@ -350,57 +390,15 @@ export default config({
       schema: {
         rules: fields.array(
           fields.object({
-            from: fields.text({
-              label: 'From path',
-              description: 'Old path starting with /, e.g. /old-services. Supports [param] and [...rest] patterns.',
-              validation: { isRequired: true, pattern: { regex: /^\//, message: 'Must start with /' } },
-            }),
-            to: fields.text({
-              label: 'To path or URL',
-              description: 'New path (/services) or full URL.',
-              validation: { isRequired: true },
-            }),
-            permanent: fields.checkbox({
-              label: 'Permanent (301)',
-              description: 'Uncheck for a temporary 302 redirect.',
-              defaultValue: true,
-            }),
+            from: fields.text({ label: 'From path', validation: { isRequired: true } }),
+            to: fields.text({ label: 'To path or URL', validation: { isRequired: true } }),
+            permanent: fields.checkbox({ label: 'Permanent (301)', defaultValue: true }),
           }),
           {
             label: 'Redirect rules',
-            description: 'Applied on the next build/deploy.',
-            itemLabel: (props) => `${props.fields.from.value || '?'} → ${props.fields.to.value || '?'}`,
-          }
-        ),
-      },
-    }),
-    blog: blogSingleton,
-    navigation: singleton({
-      label: 'Header & Footer Navigation',
-      path: 'src/content/settings/navigation',
-      format: { data: 'json' },
-      schema: {
-        links: fields.array(
-          fields.object({
-            label: fields.text({ label: 'Label' }),
-            href: fields.text({ label: 'URL Path' }),
-          }),
-          {
-            label: 'Header Links',
-            itemLabel: (props) => props.fields.label.value || 'Link',
-          }
-        ),
-        ctaButton: fields.object(
-          {
-            label: fields.text({ label: 'CTA Label', defaultValue: 'Start a Project' }),
-            href: fields.text({ label: 'CTA URL', defaultValue: '#contact' }),
+            itemLabel: (props) => (props.fields.from.value || '?') + ' → ' + (props.fields.to.value || '?'),
           },
-          { label: 'Header CTA Button' }
         ),
-        footerNotice: fields.text({
-          label: 'Footer Copyright & Notice',
-          defaultValue: '© 2026 Standard Agency Framework. Built for speed and craftsmanship.',
-        }),
       },
     }),
   },

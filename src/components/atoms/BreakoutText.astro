@@ -1,0 +1,18 @@
+---
+/**
+ * Atom: headline text whose [bracketed] word stretches wide. Put it inside a Heading.
+ * One line, always: the text is sized down until the stretched line fits its column.
+ * On phones, a headline that would get too small to read puts the word on a second line.
+ */
+import { lockup } from '../../lib/breakout';
+
+interface Props {
+  text: string;
+}
+
+const { parts, line, stack } = lockup(Astro.props.text);
+// 13.2em on a 343px column is 26px, the smallest size that still reads as a headline.
+const long = line > 13.2;
+---
+
+<span data-lockup data-long={long ? '' : undefined} style={`--em: ${line}; --em-stack: ${stack}`}>{parts.map((part) => (part.wide ? <span data-stretch>{part.text}</span> : part.text))}</span>

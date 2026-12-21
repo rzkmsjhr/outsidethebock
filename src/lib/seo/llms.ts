@@ -3,18 +3,21 @@
  * page JSON, so AI assistants and answer engines get a clean, link-rich summary of
  * the site (GEO). Pages marked noindex are left out.
  */
-import { getAllPages, getSiteSettings } from '../keystatic';
+import { getAllPages, getCases, getSiteSettings } from '../keystatic';
 import { getAllPosts, postMarkdown } from '../blog';
+import { plainText } from '../breakout';
 import { absoluteUrl } from '../site';
 
 type Value = Record<string, unknown>;
 
 const HEADING_KEYS = ['heading', 'title'];
-const TEXT_KEYS = ['subtitle', 'description', 'body'];
+const TEXT_KEYS = ['intro', 'subtitle', 'description', 'body'];
 const ITEM_TITLE_KEYS = ['title', 'name', 'client', 'label', 'question'];
-const ITEM_SKIP_KEYS = new Set(['link', 'ctaLink', 'href', 'isPopular', 'ctaLabel']);
+const ITEM_SKIP_KEYS = new Set(['link', 'ctaLink', 'href', 'isPopular', 'ctaLabel', 'image', 'alt', 'tone', 'language']);
 
-const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
+/** Text of a field: headline brackets removed, lists joined. */
+const str = (v: unknown): string =>
+  typeof v === 'string' ? plainText(v).trim() : Array.isArray(v) && v.every((x) => typeof x === 'string') ? v.join(', ') : '';
 
 /** One line of plain text (no markdown structure) for list items and link descriptions. */
 const oneLine = (v: string) => v.replace(/\s+/g, ' ').trim();
@@ -25,6 +28,7 @@ function itemToBullet(item: Value): string | undefined {
   const rest = Object.entries(item)
     .filter(([k, v]) => k !== titleKey && !ITEM_SKIP_KEYS.has(k) && str(v))
     .map(([, v]) => oneLine(str(v)));
+  if (typeof item.views === 'number') rest.unshift(`${item.views.toLocaleString('en')} views`);
   if (!title && rest.length === 0) return undefined;
   if ('quote' in item && str(item.quote)) {
     return `- "${oneLine(str(item.quote))}" (${[item.author, item.role, item.company].map(str).filter(Boolean).join(', ')})`;
@@ -36,7 +40,8 @@ function itemToBullet(item: Value): string | undefined {
 export function sectionToMarkdown(section: { discriminant: string; value: Value }): string {
   const v = section.value ?? {};
   const lines: string[] = [];
-  const heading = HEADING_KEYS.map((k) => str(v[k])).find(Boolean);
+  const heroLines = Array.isArray(v.lines) ? (v.lines as string[]).join(' ') : '';
+  const heading = HEADING_KEYS.map((k) => str(v[k])).find(Boolean) || heroLines;
   if (heading) lines.push(`## ${oneLine(heading)}`, '');
   for (const key of TEXT_KEYS) {
     const text = str(v[key]);
@@ -86,6 +91,13 @@ export async function buildLlmsTxt(site: URL | undefined): Promise<string> {
     const desc = entry.description ? `: ${oneLine(entry.description)}` : '';
     lines.push(`- [${oneLine(entry.title)}](${absoluteUrl(pagePath(slug), site)})${desc}`);
   }
+  const cases = await getCases();
+  if (cases.length) {
+    lines.push('', '## Client cases', '');
+    for (const { slug, entry } of cases) {
+      lines.push(`- [${oneLine(entry.name)}](${absoluteUrl(`/work/${slug}/`, site)}): ${oneLine(entry.summary)}`);
+    }
+  }
   const posts = await indexablePosts();
   if (posts.length) {
     lines.push('', '## Blog', '');
@@ -93,7 +105,7 @@ export async function buildLlmsTxt(site: URL | undefined): Promise<string> {
       lines.push(`- [${oneLine(post.title)}](${absoluteUrl(post.url, site)}): ${oneLine(post.excerpt)}`);
     }
   }
-  lines.push('', '## Optional', '', `- [Full page content](${absoluteUrl('/llms-full.txt', site)}): every page and post as markdown`);
+  lines.push('', '## Optional', '', `- [Full page content](${absoluteUrl('/llms-full.txt', site)}): every page and client case as markdown`);
   return lines.join('\n') + '\n';
 }
 
@@ -111,6 +123,11 @@ export async function buildLlmsFullTxt(site: URL | undefined): Promise<string> {
       const md = sectionToMarkdown(section);
       if (md) out.push(md, '');
     }
+  }
+  for (const { slug, entry } of await getCases()) {
+    out.push('---', '', `# ${oneLine(entry.name)}`, '', `URL: ${absoluteUrl(`/work/${slug}/`, site)}`, '', entry.summary, '');
+    if (entry.resultValue) out.push(`Result: ${entry.resultValue} ${entry.resultLabel}`, '');
+    if (entry.body) out.push(entry.body, '');
   }
   for (const post of await indexablePosts()) {
     out.push('---', '', `# ${oneLine(post.title)}`, '', `URL: ${absoluteUrl(post.url, site)}`);

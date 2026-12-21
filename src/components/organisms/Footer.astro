@@ -3,75 +3,49 @@ import { getNavigation, getSiteSettings } from '../../lib/keystatic';
 import { isAiCopilotEnabled } from '../../lib/ai/env';
 import { cmsEntryPath, cmsMode } from '../../lib/security/cms';
 import Container from '../atoms/Container.astro';
-import Brand from '../molecules/Brand.astro';
+import BreakoutText from '../atoms/BreakoutText.astro';
 
 const navigation = await getNavigation();
+const settings = await getSiteSettings();
 // CMS links show only on Copilot-enabled deployments, and only when the CMS is reachable.
 const showCmsLink = isAiCopilotEnabled() && cmsMode() !== 'disabled';
-const cmsHref = cmsEntryPath();
-const siteSettings = await getSiteSettings();
 
-const agencyName = siteSettings?.agencyName || 'Standard Agency';
-const tagline = siteSettings?.tagline || 'Digital systems and bespoke product engineering.';
-const contactEmail = siteSettings?.contactEmail || 'hello@standardagency.dev';
-const location = siteSettings?.location || 'San Francisco & Remote';
-const footerNotice =
-  navigation?.footerNotice ||
-  `© ${new Date().getFullYear()} ${agencyName}. Built with Astro, Keystatic & Gemini.`;
+const name = settings?.agencyName || 'Outside The Bock';
+const links = (navigation?.links ?? []).filter((link) => link.label && link.href);
+const NETWORKS: Record<string, string> = { 'instagram.com': 'Instagram', 'linkedin.com': 'LinkedIn', 'tiktok.com': 'TikTok' };
+const socials = (settings?.socialProfiles ?? [])
+  .filter((url): url is string => !!url)
+  .map((url) => {
+    const host = new URL(url).hostname.replace(/^www\./, '');
+    return { url, label: NETWORKS[host] ?? host };
+  });
+const link =
+  'inline-flex min-h-11 items-center underline decoration-transparent decoration-2 underline-offset-[6px] transition-colors hover:decoration-current active:opacity-70';
 ---
 
-<footer class="bg-neutral-900 text-neutral-300 py-16 border-t border-neutral-800">
+<footer class="overflow-hidden bg-neutral-900 text-white">
   <Container>
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-neutral-800">
-      <div class="md:col-span-6">
-        <div class="mb-4">
-          <Brand name={agencyName} size="sm" tone="inverse" />
-        </div>
-        <p class="text-sm text-neutral-400 max-w-sm leading-relaxed mb-6">
-          {tagline}
+    <div class="flex flex-wrap items-end justify-between gap-x-16 gap-y-8 pt-16 lg:pt-20">
+      <div class="text-lg">
+        {settings?.tagline && <p class="max-w-md text-2xl leading-snug font-medium text-pretty">{settings.tagline}</p>}
+        <p class="mt-6 text-neutral-300">
+          {[settings?.location, settings?.registration && `KvK ${settings.registration}`].filter(Boolean).join(', ')}
         </p>
-        <div class="space-y-1 text-xs text-neutral-400 font-mono">
-          <p>Location: <span class="text-neutral-300">{location}</span></p>
-          <p>Inquiries: <a href={`mailto:${contactEmail}`} class="text-brand-400 hover:underline">{contactEmail}</a></p>
-        </div>
       </div>
-
-      <nav aria-label="Footer" class="md:col-span-3">
-        <p class="text-xs font-mono uppercase tracking-wider text-neutral-400 mb-4 font-bold">Navigation</p>
-        <ul class="space-y-2.5 text-sm">
-          <li><a href="/#services" class="hover:text-white transition-colors">Services</a></li>
-          <li><a href="/#work" class="hover:text-white transition-colors">Client Work</a></li>
-          <li><a href="/blog/" class="hover:text-white transition-colors">Blog</a></li>
-          <li><a href="/#pricing" class="hover:text-white transition-colors">Pricing & Scope</a></li>
-          <li><a href="/#contact" class="hover:text-white transition-colors">Contact</a></li>
+      <nav aria-label="Footer">
+        <ul class="flex flex-wrap gap-x-7 text-lg font-bold">
+          {links.map((item) => <li><a href={item.href} class={link}>{item.label}</a></li>)}
+          <li><a href="/contact/" class={link}>Contact</a></li>
+          {socials.map((item) => <li><a href={item.url} rel="me noopener" class={link}>{item.label}</a></li>)}
+          {showCmsLink && <li><a href={cmsEntryPath()} class={link}>Edit this site</a></li>}
         </ul>
       </nav>
-
-      <div class="md:col-span-3">
-        <p class="text-xs font-mono uppercase tracking-wider text-neutral-400 mb-4 font-bold">Platform Architecture</p>
-        <ul class="space-y-2 text-xs font-mono text-neutral-400">
-          <li>&bull; Astro 7 Static / SSR</li>
-          <li>&bull; Keystatic Git CMS</li>
-          <li>&bull; Tailwind CSS v4</li>
-          <li>&bull; Google Gemini 2.5 SDK</li>
-          {showCmsLink && (
-            <li class="pt-2">
-              <a href={cmsHref} class="text-success-400 hover:underline font-semibold">
-                &rarr; Open CMS Admin
-              </a>
-            </li>
-          )}
-        </ul>
-      </div>
     </div>
 
-    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500 font-mono">
-      <p>{footerNotice}</p>
-      <div class="flex items-center gap-4">
-        <span>Git-Backed CMS</span>
-        <span>&bull;</span>
-        <span>Gemini AI Copilot Ready</span>
-      </div>
-    </div>
+    {/* The last word is wide, as in the logo. The size is an upper limit: the line fills the column. */}
+    <p aria-hidden="true" class="type-display mt-14 text-[20vw] leading-[0.76] lg:mt-20">
+      <BreakoutText text={name.replace(/(\S+)$/, '[$1]')} />
+    </p>
+    <p class="py-6 text-neutral-300">© {new Date().getFullYear()} {name}</p>
   </Container>
 </footer>

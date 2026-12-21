@@ -1,120 +1,71 @@
 ---
-import Section from '../atoms/Section.astro';
-import Badge from '../atoms/Badge.astro';
-import Eyebrow from '../atoms/Eyebrow.astro';
-import Heading from '../atoms/Heading.astro';
-import Text from '../atoms/Text.astro';
+import Container from '../atoms/Container.astro';
 import Button from '../atoms/Button.astro';
-import StatusDot from '../atoms/StatusDot.astro';
-import Card from '../molecules/Card.astro';
-import CtaGroup from '../molecules/CtaGroup.astro';
+import Text from '../atoms/Text.astro';
+import Crosses from '../atoms/Crosses.astro';
+import Media from '../atoms/Media.astro';
+import { emWidth } from '../../lib/type-metrics';
 
 interface Props {
-  kicker?: string;
-  title: string;
-  highlightWord?: string;
-  subtitle?: string;
-  layout?: 'split-right' | 'split-left' | 'centered' | 'minimal';
-  badgeText?: string;
-  primaryCtaText?: string;
-  primaryCtaLink?: string;
-  secondaryCtaText?: string;
-  secondaryCtaLink?: string;
-  featuredMetricNumber?: string;
-  featuredMetricLabel?: string;
+  lines?: string[];
+  intro?: string;
+  ctaText?: string;
+  ctaLink?: string;
+  secondaryText?: string;
+  secondaryLink?: string;
+  frames?: Array<{ image: string | null; alt: string }>;
 }
 
-const {
-  kicker = 'Digital Product Studio',
-  title = 'Crafting resilient digital platforms for ambitious teams',
-  highlightWord,
-  subtitle = 'We engineer high-performance websites, custom web apps, and design systems with relentless focus on speed, clarity, and craftsmanship.',
-  layout = 'split-right',
-  badgeText,
-  primaryCtaText = 'Start a Conversation',
-  primaryCtaLink = '#contact',
-  secondaryCtaText = 'View Our Work',
-  secondaryCtaLink = '#work',
-  featuredMetricNumber = '99.8%',
-  featuredMetricLabel = 'Client retention & delivery accuracy',
-} = Astro.props;
+const { lines = [], intro, ctaText, ctaLink = '#contact', secondaryText, secondaryLink = '#', frames = [] } = Astro.props;
+const shots = frames.filter((f) => f.image);
 ---
 
-<Section spacing="xl" class="relative overflow-hidden">
-  {layout === 'centered' && (
-    <div class="max-w-3xl mx-auto text-center">
-      {badgeText && <Badge variant="status" class="mb-6">{badgeText}</Badge>}
-      {kicker && <Eyebrow class="mb-3">{kicker}</Eyebrow>}
-      <Heading as="h1" size="display" class="mb-6">
-        {title}
-        {highlightWord && <span class="block text-brand-600 mt-1">{highlightWord}</span>}
-      </Heading>
-      {subtitle && <Text size="lead" class="sm:text-xl mb-10 max-w-2xl mx-auto">{subtitle}</Text>}
-      <CtaGroup
-        align="center"
-        primaryText={primaryCtaText}
-        primaryHref={primaryCtaLink}
-        secondaryText={secondaryCtaText}
-        secondaryHref={secondaryCtaLink}
-      />
-    </div>
-  )}
+{/* The photo hangs over the edge of this section on purpose, so it needs a higher layer than the next one. */}
+<section class="relative z-10 bg-neutral-100 pt-4 [--line:min(14.4vw,30svh,17.5rem)] lg:pt-6">
+  <Container>
+    <h1 class="type-display text-[length:var(--line)] leading-[0.8]">
+      {lines.map((line, i) => {
+        const last = i === lines.length - 1 && shots.length > 0;
+        return (
+          <span class:list={['block', last && 'lg:w-[63%]']}>
+            <span data-fit data-stretch data-condensed={emWidth(line, 'condensed').toFixed(3)} data-wide={emWidth(line, 'wide').toFixed(3)}>{line}</span>{' '}
+          </span>
+        );
+      })}
+    </h1>
 
-  {layout === 'minimal' && (
-    <div class="max-w-4xl">
-      {kicker && <Eyebrow class="mb-4">{kicker}</Eyebrow>}
-      <Heading as="h1" size="2xl" class="mb-6">{title}</Heading>
-      {subtitle && <Text size="lead" class="max-w-2xl mb-8">{subtitle}</Text>}
-      {primaryCtaText && (
-        <Button href={primaryCtaLink} variant="link">{primaryCtaText} &rarr;</Button>
+    <div class="mt-8 grid gap-12 pb-16 lg:mt-10 lg:grid-cols-12 lg:pb-14">
+      <div class="lg:col-span-6 xl:col-span-5">
+        {intro && <Text size="lead" tone="default" class="text-pretty">{intro}</Text>}
+        <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+          {ctaText && <Button href={ctaLink}>{ctaText}</Button>}
+          {secondaryText && <Button href={secondaryLink} variant="link">{secondaryText}</Button>}
+        </div>
+      </div>
+
+      {shots.length > 0 && (
+        <div class="relative -mb-32 lg:col-span-4 lg:col-start-9 lg:-mt-[calc(var(--line)*0.8+1rem)] lg:-mb-56">
+          <div class="relative pr-12 pt-12 lg:pr-14 lg:pt-10">
+            <div class="absolute top-0 right-0 bottom-20 left-14 bg-brand-500"><Crosses class="inset-3" /></div>
+            <div class="relative aspect-[4/5] overflow-hidden">
+              {shots.map((shot, i) => {
+                const last = i === shots.length - 1;
+                return (
+                  <Media
+                    src={shot.image}
+                    alt={last ? shot.alt : ''}
+                    sizes="(min-width: 1024px) 30vw, 88vw"
+                    eager
+                    priority={last}
+                    class="absolute inset-0 size-full object-cover"
+                    {...(shots.length > 1 ? { 'data-cut': '', style: `--i: ${i}` } : {})}
+                  />
+                );
+              })}
+            </div>
+          </div>
+        </div>
       )}
     </div>
-  )}
-
-  {(layout === 'split-right' || layout === 'split-left') && (
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-      <div class:list={['lg:col-span-7', layout === 'split-left' && 'lg:order-2']}>
-        {badgeText && <Badge variant="status" class="mb-6">{badgeText}</Badge>}
-        {kicker && <Eyebrow class="mb-3">{kicker}</Eyebrow>}
-        <Heading as="h1" size="display" class="mb-6">
-          {title}
-          {highlightWord && <span class="block text-brand-600 mt-1">{highlightWord}</span>}
-        </Heading>
-        {subtitle && <Text size="lead" class="sm:text-xl mb-8 max-w-xl">{subtitle}</Text>}
-        <CtaGroup
-          primaryText={primaryCtaText}
-          primaryHref={primaryCtaLink}
-          secondaryText={secondaryCtaText}
-          secondaryHref={secondaryCtaLink}
-        />
-      </div>
-
-      <div class:list={['lg:col-span-5', layout === 'split-left' && 'lg:order-1']}>
-        <Card variant="inverse" padding="lg" radius="2xl" class="relative">
-          <div class="flex items-center justify-between pb-6 border-b border-neutral-800">
-            <span class="text-xs font-mono uppercase tracking-wider text-neutral-400">Project Engine</span>
-            <StatusDot ring class="w-2.5 h-2.5" />
-          </div>
-          <div class="my-8">
-            <p class="text-4xl sm:text-5xl font-black tracking-tight text-white">{featuredMetricNumber}</p>
-            <p class="text-sm font-medium text-neutral-300 mt-2">{featuredMetricLabel}</p>
-          </div>
-          <dl class="pt-6 border-t border-neutral-800/80 space-y-3 text-xs font-mono">
-            <div class="flex items-center justify-between">
-              <dt class="text-neutral-400">Architecture</dt>
-              <dd class="text-neutral-200 font-semibold">Astro + Keystatic</dd>
-            </div>
-            <div class="flex items-center justify-between">
-              <dt class="text-neutral-400">AI Layer</dt>
-              <dd class="text-success-400 font-semibold">Gemini 2.5 Active</dd>
-            </div>
-            <div class="flex items-center justify-between">
-              <dt class="text-neutral-400">Deployment</dt>
-              <dd class="text-neutral-200 font-semibold">Edge / Node / Static</dd>
-            </div>
-          </dl>
-        </Card>
-      </div>
-    </div>
-  )}
-</Section>
+  </Container>
+</section>

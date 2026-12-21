@@ -50,7 +50,7 @@ const { title, description, image, noindex = false, schemaType = 'WebPage', faqs
   Astro.props;
 
 const settings = await getSiteSettings();
-const siteName = settings?.agencyName || 'Standard Agency';
+const siteName = settings?.agencyName || 'Outside The Bock';
 const site = Astro.site;
 const canonical = absoluteUrl(Astro.url.pathname, site);
 const home = absoluteUrl('/', site);

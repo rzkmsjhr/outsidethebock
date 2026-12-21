@@ -1,64 +1,42 @@
 ---
 import Section from '../atoms/Section.astro';
-import Card from '../molecules/Card.astro';
-import SectionHeader from '../molecules/SectionHeader.astro';
+import Heading from '../atoms/Heading.astro';
+import Text from '../atoms/Text.astro';
+import BreakoutText from '../atoms/BreakoutText.astro';
 
-interface TestimonialItem {
+interface Item {
   quote: string;
   author: string;
-  role: string;
-  company: string;
+  company?: string;
+  language?: 'en' | 'nl';
 }
-
 interface Props {
-  tagline?: string;
   heading?: string;
-  items?: TestimonialItem[];
+  items?: Item[];
 }
 
-const {
-  tagline = 'Direct Feedback',
-  heading = 'What engineering leaders say about our delivery',
-  items = [
-    {
-      quote:
-        'Standard Agency delivered our multi-brand Astro migration 3 weeks ahead of schedule. The Keystatic CMS setup let our content team edit independently from day one.',
-      author: 'Marcus Lindqvist',
-      role: 'VP of Engineering',
-      company: 'Nordic FinTech',
-    },
-    {
-      quote:
-        'The architecture is uncompromisingly fast. Clean TypeScript, zero bloated client runtime, and our Core Web Vitals are all in the 98-100 range.',
-      author: 'Elena Rostova',
-      role: 'Head of Product',
-      company: 'Veloce Logistics',
-    },
-  ],
-} = Astro.props;
+const { heading, items = [] } = Astro.props;
+const [lead, ...others] = items.filter((item) => item.quote && item.author);
+const by = (item: Item) => [item.author, item.company].filter(Boolean).join(', ');
 ---
 
-<Section>
-  <SectionHeader eyebrow={tagline} heading={heading} />
+{lead && (
+  <Section tone="inverse">
+    {heading && <Heading size="lg" tone="inverse"><BreakoutText text={heading} /></Heading>}
+    <figure class="mt-14 lg:mt-20">
+      <blockquote lang={lead.language} class="type-display text-[clamp(2.75rem,9.5vw,10rem)] text-balance">“{lead.quote}”</blockquote>
+      <figcaption class="mt-6 text-xl font-medium">{by(lead)}</figcaption>
+    </figure>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-    {items.map((item) => (
-      <Card as="figure" variant="muted" padding="lg" radius="2xl" class="flex flex-col justify-between">
-        <blockquote class="text-neutral-700 text-base sm:text-lg leading-relaxed mb-8">
-          &ldquo;{item.quote}&rdquo;
-        </blockquote>
-        <figcaption class="pt-6 border-t border-neutral-200 flex items-center gap-3">
-          <span aria-hidden="true" class="w-10 h-10 rounded-full bg-neutral-900 text-white font-bold text-sm flex items-center justify-center">
-            {item.author.charAt(0)}
-          </span>
-          <span>
-            <span class="block text-sm font-bold text-neutral-900">{item.author}</span>
-            <span class="block text-xs text-neutral-500">
-              {item.role}, <span class="font-medium text-neutral-700">{item.company}</span>
-            </span>
-          </span>
-        </figcaption>
-      </Card>
-    ))}
-  </div>
-</Section>
+    {others.length > 0 && (
+      <div class="mt-20 grid gap-12 lg:mt-28 lg:grid-cols-12 lg:gap-8">
+        {others.map((item, i) => (
+          <figure class:list={['border-t border-neutral-700 pt-6', i % 3 === 0 ? 'lg:col-span-5' : i % 3 === 1 ? 'lg:col-span-4 lg:mt-24' : 'lg:col-span-3 lg:mt-10']}>
+            <blockquote lang={item.language}><Text size="lead" tone="inverse" class="text-pretty">“{item.quote}”</Text></blockquote>
+            <figcaption class="mt-5 text-neutral-300">{by(item)}</figcaption>
+          </figure>
+        ))}
+      </div>
+    )}
+  </Section>
+)}

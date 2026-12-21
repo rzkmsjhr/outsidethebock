@@ -1,0 +1,23 @@
+{
+  "name": "Life After Football",
+  "shortName": "Life After Football",
+  "order": 2,
+  "industry": "Football culture",
+  "services": ["Aftermovies", "Interviews", "Behind the scenes"],
+  "headline": "Football, off the [pitch]",
+  "summary": "Behind-the-scenes videos, player interviews and event aftermovies for the football culture magazine.",
+  "resultValue": "5.3M",
+  "resultLabel": "views on one behind-the-scenes video with Rafael Struick",
+  "body": "Life After Football is about everything around the match: fashion, events and the people behind the shirt number.\n\nWe film behind the scenes at their magazine shoots with players like Geertruida, Eljero Elia and Igor Paixão. We also make the aftermovies of their events, such as Footgolf and Fashion Player of the Year.\n\nFor their partners, including BMW and Gassan, we take the video from direction to delivery.",
+  "cover": "/src/assets/cases/life-after-football/on-set.jpg",
+  "coverAlt": "Crew and players on a wooden deck during a Life After Football shoot",
+  "gallery": [
+    { "image": "/src/assets/cases/life-after-football/interview.jpg", "alt": "Interview with a man in an Ajax shirt and a bright yellow jacket" },
+    { "image": "/src/assets/cases/life-after-football/gassan.jpg", "alt": "Guests laughing around a table at a Gassan event" },
+    { "image": "/src/assets/cases/life-after-football/dinner.jpg", "alt": "Guests in conversation at a dinner table" }
+  ],
+  "videos": [
+    { "title": "Life After Football x BMW aftermovie", "vimeoId": "1115830954", "length": "1:01", "portrait": false, "poster": "/src/assets/cases/life-after-football/bmw-aftermovie.jpg" },
+    { "title": "Footgolf 2025 aftermovie", "vimeoId": "1115831282", "length": "1:30", "portrait": false, "poster": "/src/assets/cases/life-after-football/footgolf-aftermovie.jpg" }
+  ]
+}

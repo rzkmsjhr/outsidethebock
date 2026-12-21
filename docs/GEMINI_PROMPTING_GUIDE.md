@@ -63,33 +63,30 @@ Open `http://localhost:4321/keystatic` in your browser:
 
 Every page is composed of blocks in `sections: [...]`. Gemini knows this schema and can manipulate any of these:
 
-| Section | Identifier | Available Layout Options | Notable Fields |
-|---|---|---|---|
-| **Hero** | `hero` | `split-right`, `split-left`, `centered`, `minimal` | `kicker`, `title`, `highlightWord`, `subtitle`, `badgeText`, `primaryCtaText`, `secondaryCtaText`, `featuredMetricNumber` |
-| **Services** | `services` | `grid-3`, `grid-2`, `stacked` | `tagline`, `heading`, `description`, `items: [{ title, summary, tag, deliverables }]` |
-| **Features** | `features` | `2`, `3`, or `4` columns | `tagline`, `heading`, `description`, `items: [{ title, description, badge }]` |
-| **Stats / Proof** | `stats` | `dark`, `bordered`, `clean` | `heading`, `subtitle`, `items: [{ value, label, detail }]` |
-| **Case Studies** | `caseStudies` | 3-column project cards | `tagline`, `heading`, `items: [{ client, title, category, outcome, link }]` |
-| **Testimonials** | `testimonials` | 2-column quotes | `tagline`, `heading`, `items: [{ quote, author, role, company }]` |
-| **Pricing** | `pricing` | 2-column or multi-tier plans | `items: [{ name, price, period, description, isPopular, featuresList, ctaLabel }]` |
-| **CTA Banner** | `ctaBanner` | `dark-panel`, `centered`, `split` | `heading`, `subtitle`, `primaryCtaText`, `secondaryCtaText`, `position` |
-| **Rich Text** | `richText` | `prose`, `wide`, `full` | `title`, `body` (plain text or markdown) |
+| Section | Identifier | Notable Fields |
+|---|---|---|
+| **Hero** | `hero` | `lines[]`, `intro`, `ctaText`, `secondaryText`, `frames: [{ image, alt }]` |
+| **Proof** | `proof` | `heading`, `intro`, `items: [{ title, views, text, link }]` |
+| **Slider** | `feed` | `heading`, `linkText`, `linkUrl`, `items: [{ image, alt, kind, video, link }]` |
+| **Spotlight** | `spotlight` | `heading`, `body`, `ctaText`, `ctaLink`, `image`, `alt` |
+| **Client cases** | `work` | `heading`, `intro` (the list comes from the `cases` collection) |
+| **Services** | `services` | `heading`, `intro`, `items: [{ title, summary, points[], image, alt, tone }]` |
+| **What you get** | `deliverables` | `heading`, `items: [{ title, text }]`, `image`, `alt` |
+| **Client quotes** | `testimonials` | `heading`, `items: [{ quote, author, company, language }]` |
+| **About** | `about` | `heading`, `body`, `image`, `alt` |
+| **Contact** | `contact` | `heading`, `intro`, `defaultNeed` |
+| **Plain text** | `richText` | `title`, `body` |
+
+Put `[square brackets]` around the word in a heading that should be set extra wide. The headline sizes itself to stay on one line, so short headlines come out bigger.
 
 ---
 
 ## 4. Example Prompts You Can Copy & Paste
 
-### Changing Layouts & Visual Hierarchy
-- *"Switch hero to split-left with an editorial feel, change the stats layout to dark contrast, and make the services 2-column cards."*
-- *"Change the CTA banner position to 'split' and make the hero centered with an emerald badge."*
-
-### Reordering Section Positions
-- *"Reorder the page sections so the order is: hero -> caseStudies -> stats -> services -> testimonials -> pricing -> ctaBanner."*
-- *"Place a richText section right after the hero explaining our engineering philosophy, followed by features."*
-
-### Repurposing Content for New Agency Clients
-- *"Rewrite this landing page for a mobile app development agency called 'Kite Studio'. Focus on iOS/Android native performance, 60fps animations, and Fortune 500 delivery."*
-- *"Update the pricing section to show 3 tiers: MVP Prototype (\$8k), Full Product Build (\$24k), and Fractional CTO Retainer (\$5k/mo)."*
+- *"Move the testimonials right after the proof section."*
+- *"Make the hero intro one sentence shorter."*
+- *"Add a service called Podcasts with four points."*
+- *"Create a page for wedding videos with a hero, a list of what you get, and the contact form."*
 
 ---
 

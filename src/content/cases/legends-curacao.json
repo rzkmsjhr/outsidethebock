@@ -1,0 +1,18 @@
+{
+  "name": "Legends Football Tournament Curaçao",
+  "shortName": "Legends Curaçao",
+  "order": 5,
+  "industry": "Football tournament",
+  "services": ["Social media", "Content creation"],
+  "headline": "Ten days, three million [views]",
+  "summary": "We ran the tournament’s Instagram for ten days, from player arrivals to match highlights.",
+  "resultValue": "300 to 3,000",
+  "resultLabel": "followers in 10 days, with more than 3 million views",
+  "body": "For ten days we ran the full Instagram page of the Legends Football Tournament on Curaçao.\n\nWe posted player arrivals, match highlights, moments behind the scenes and the island itself, while it was happening.\n\nOne shot of Ricardo Quaresma reached 2 million views in under 36 hours.",
+  "cover": "/src/assets/cases/legends-curacao/player.jpg",
+  "coverAlt": "Smiling player in an orange 2025 Legends shirt with number 10",
+  "gallery": [
+    { "image": "/src/assets/cases/legends-curacao/arrival.jpg", "alt": "Two men giving a thumbs up in front of the players’ bus" }
+  ],
+  "videos": []
+}

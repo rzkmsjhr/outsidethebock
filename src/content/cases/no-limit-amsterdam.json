@@ -1,0 +1,23 @@
+{
+  "name": "No Limit Amsterdam",
+  "shortName": "No Limit",
+  "order": 1,
+  "industry": "Fashion",
+  "services": ["Productions", "Social media", "Content creation"],
+  "headline": "One shoot became the whole [account]",
+  "summary": "No Limit booked us for one shoot in 2020. We now make their content and run their social media.",
+  "resultValue": "400,000+",
+  "resultLabel": "views a month on their account",
+  "body": "We met No Limit in early 2020 for a single shoot: photography, reels and behind-the-scenes footage.\n\nThe match was instant. The shoot grew into full social media management, with UGC creators alongside our own team.\n\nSince then we have made everything from the daily posts to recap videos, big events and collabs, like their partnership with FC Volendam.",
+  "cover": "/src/assets/cases/no-limit-amsterdam/motorbike.jpg",
+  "coverAlt": "Man and woman in No Limit clothing on a black motorbike",
+  "gallery": [
+    { "image": "/src/assets/cases/no-limit-amsterdam/duo.jpg", "alt": "Two models in green and grey No Limit jackets against a concrete wall" },
+    { "image": "/src/assets/cases/no-limit-amsterdam/rail.jpg", "alt": "Clothing rail in front of a rust-red wall" },
+    { "image": "/src/assets/cases/no-limit-amsterdam/cap.jpg", "alt": "Model pulling a cap over his face against a concrete wall" }
+  ],
+  "videos": [
+    { "title": "No Limit, video one", "vimeoId": "1115802375", "length": "0:45", "portrait": true, "poster": "/src/assets/cases/no-limit-amsterdam/video-1.jpg" },
+    { "title": "No Limit, video two", "vimeoId": "1115805257", "length": "1:30", "portrait": true, "poster": "/src/assets/cases/no-limit-amsterdam/video-2.jpg" }
+  ]
+}

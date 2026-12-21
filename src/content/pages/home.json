@@ -1,117 +1,112 @@
 {
-  "title": "Standard Agency — Digital Systems & Product Engineering",
-  "description": "Production-grade web architecture, design systems, and modular Keystatic CMS solutions engineered for ambitious teams.",
+  "title": "Outside The Bock | Reels, aftermovies and social media",
+  "description": "We make reels, aftermovies, shoots and trade-fair content, and run the social media of 10 clients every month. One reel reached 5.3 million views.",
+  "seo": { "schemaType": "WebPage", "ogImage": "", "noindex": false, "faqs": [] },
   "sections": [
     {
       "discriminant": "hero",
       "value": {
-        "kicker": "Digital Product Studio",
-        "title": "Crafting resilient digital platforms for ambitious teams",
-        "highlightWord": "with precision & speed.",
-        "subtitle": "We engineer high-performance web architecture, custom design systems, and Git-backed Keystatic CMS workflows with zero bloated dependencies.",
-        "layout": "split-right",
-        "badgeText": "Agency Standard v1.0",
-        "primaryCtaText": "Start a Project",
-        "primaryCtaLink": "#contact",
-        "secondaryCtaText": "View Client Work",
-        "secondaryCtaLink": "#work",
-        "featuredMetricNumber": "99.8%",
-        "featuredMetricLabel": "On-time delivery and Core Web Vitals score"
+        "lines": ["Content", "people actually", "watch"],
+        "intro": "Reels, aftermovies, shoots and trade-fair coverage. For 10 clients we also run all their social media, every month.",
+        "ctaText": "Plan a shoot",
+        "ctaLink": "#contact",
+        "secondaryText": "See the numbers",
+        "secondaryLink": "#proof",
+        "frames": [
+          { "image": "/src/assets/pages/home/classic-car.jpg", "alt": "Man in light blue boxers sitting in the door of a classic car" },
+          { "image": "/src/assets/pages/home/studio-portrait.jpg", "alt": "Pop duo Lois Lane in black against a black background" },
+          { "image": "/src/assets/pages/home/pitchside-interview.jpg", "alt": "Interview with a man in an Ajax shirt and a bright yellow jacket" },
+          { "image": "/src/assets/pages/home/bike-overhead.jpg", "alt": "Man lifting a yellow racing bike above his head outside Peerenboom Fietsen" }
+        ]
       }
     },
     {
-      "discriminant": "stats",
+      "discriminant": "proof",
       "value": {
-        "heading": "Engineered for speed, built for reliability",
-        "subtitle": "Every framework decision is measured against real performance benchmarks.",
-        "layout": "dark",
+        "heading": "Proof we know our [sh*t]",
+        "intro": "Four videos we shot and posted. The wider the number, the more people watched.",
         "items": [
-          {
-            "value": "< 0.6s",
-            "label": "Largest Contentful Paint",
-            "detail": "Measured on real mobile devices"
-          },
-          {
-            "value": "0",
-            "label": "External Database Overhead",
-            "detail": "Git-backed Keystatic architecture"
-          },
-          {
-            "value": "100%",
-            "label": "Type Safety",
-            "detail": "End-to-end TypeScript integration"
-          },
-          {
-            "value": "14 Days",
-            "label": "Standard Sprint Turnaround",
-            "detail": "From architecture spec to production"
-          }
+          { "title": "Rafael Struick", "views": 5300000, "text": "A relaxed behind-the-scenes moment for Life After Football magazine that went viral.", "link": "https://www.instagram.com/reel/C7mFonDMNAE/" },
+          { "title": "Rob Heilbron at MastersExpo", "views": 2500000, "text": "An unfiltered interview on the fair floor. It went off the rails, then it went viral.", "link": "https://www.instagram.com/p/DEpYmhUoGRe/" },
+          { "title": "Mees Hilgers", "views": 2500000, "text": "Shot during a Life After Football magazine shoot. Watched, shared and saved.", "link": "https://www.instagram.com/reel/C5VymfntAnO/" },
+          { "title": "Ricardo Quaresma", "views": 2000000, "text": "One shot at the Legends Football Tournament in Curaçao. It got there in under 36 hours.", "link": "https://www.instagram.com/reel/DKQ7uNTtmUr/" }
         ]
+      }
+    },
+    {
+      "discriminant": "feed",
+      "value": {
+        "heading": "Straight from the [feed]",
+        "linkText": "Follow us on Instagram",
+        "linkUrl": "https://www.instagram.com/outsidethebock_/",
+        "items": [
+          {"image": "/src/assets/pages/home/feed-paixao.jpg", "alt": "Magazine cover shot titled Paixão: a man in a knitted vest holding a lime green football", "kind": "reel", "video": "/reels/amy_brit.mp4", "link": "https://www.instagram.com/p/C9b3R8GIIMs/"},
+          {"image": "/src/assets/pages/home/feed-milan.jpg", "alt": "Woman with dark curls in an AC Milan shirt and a leather jacket", "kind": "photo", "video": null, "link": "https://www.instagram.com/p/DBGbjKsIATf/"},
+          {"image": "/src/assets/pages/home/feed-burger.jpg", "alt": "A hand pressing the bun onto a burger against a black background", "kind": "reel", "video": "/reels/burger.mp4", "link": "https://www.instagram.com/p/DOqmqkHjNQs/"},
+          {"image": "/src/assets/pages/home/feed-stadium.jpg", "alt": "Two football teams lined up on the pitch of a full stadium", "kind": "reel", "video": "/reels/ziggosport.mp4", "link": "https://www.instagram.com/p/C-sMszSNnYe/"},
+          {"image": "/src/assets/pages/home/feed-legends.jpg", "alt": "Player in the orange Legends 2025 shirt, smiling", "kind": "photo", "video": null, "link": "https://www.instagram.com/p/DLR8SiroRM4/"},
+          {"image": "/src/assets/pages/home/feed-frimpong.jpg", "alt": "Man in a cream jacket with a hand in his hair, from the Frimpong shoot", "kind": "reel", "video": "/reels/frimpong.mp4", "link": "https://www.instagram.com/p/C9hFkMSI8pe/"},
+          {"image": "/src/assets/pages/home/feed-anotr.jpg", "alt": "Poster for the ANOTR album world tour at Savaya Bali", "kind": "reel", "video": "/reels/anotr.mp4", "link": "https://www.instagram.com/p/DHLtqN0oYLA/"},
+          {"image": "/src/assets/pages/home/feed-camera.jpg", "alt": "A man filming with a phone on a gimbal in a dark bar", "kind": "reel", "video": "/reels/bts_party.mp4", "link": "https://www.instagram.com/p/C3mjnucMng_/"},
+          {"image": "/src/assets/pages/home/feed-mastersexpo.jpg", "alt": "Interview at a dinner-jacket evening on the floor of MastersExpo", "kind": "reel", "video": "/reels/interview.mp4", "link": "https://www.instagram.com/p/DEpYmhUoGRe/"}
+        ]
+      }
+    },
+    {
+      "discriminant": "spotlight",
+      "value": {
+        "heading": "Your stand, on [camera]",
+        "body": "At MastersExpo we put a microphone in front of Rob Heilbron and 2.5 million people watched. We do the same on your fair floor: interviews, reels, photos and an aftermovie, with same-day or next-day delivery if you ask for it.",
+        "ctaText": "See trade-fair content",
+        "ctaLink": "/trade-fairs/",
+        "image": "/src/assets/pages/home/mastersexpo-interview.jpg",
+        "alt": "Interview with Rob Heilbron in a dinner jacket on the floor of MastersExpo"
+      }
+    },
+    {
+      "discriminant": "work",
+      "value": {
+        "heading": "Who went [outside]",
+        "intro": "A bike shop, a pop duo, a fashion label, a football magazine and a tournament on Curaçao."
       }
     },
     {
       "discriminant": "services",
       "value": {
-        "tagline": "Core Offerings",
-        "heading": "Specialized web engineering for scaling businesses",
-        "description": "We replace complex legacy CMS monoliths with lightweight, high-converting Astro and Keystatic architectures.",
-        "layout": "grid-3",
+        "heading": "What we [do]",
+        "intro": "No fixed packages. We make the plan around your brand and your budget.",
         "items": [
           {
-            "title": "Astro & Static Architecture",
-            "summary": "Lightweight, ultra-fast sites with island hydration, partial prerendering, and optimal SEO scoring.",
-            "tag": "Core Web",
-            "deliverables": "Astro 7, Island hydration, 100/100 Lighthouse target"
+            "title": "Social media",
+            "summary": "We run your channels from start to finish. Ten clients leave it all to us, every month.",
+            "points": ["Strategy and planning", "Making and posting", "Community management", "Analytics"],
+            "image": "/src/assets/pages/home/shop-planning.jpg",
+            "alt": "Two men talking through a plan at the counter of a bike workshop",
+            "tone": "ink"
           },
           {
-            "title": "Keystatic CMS Standardization",
-            "summary": "Structured block-based content management that lives directly inside your Git repository without DB overhead.",
-            "tag": "Content Ops",
-            "deliverables": "Custom Keystatic schema, visual block builder, GitHub sync"
+            "title": "Reels and aftermovies",
+            "summary": "Short videos, event films, interviews and photography. We shoot and deliver fast, the same day or the next if you need it.",
+            "points": ["Reels and short-form", "Aftermovies", "Interviews and long-form", "Photography and design"],
+            "image": "/src/assets/pages/home/pitchside-interview.jpg",
+            "alt": "Interview with a man in an Ajax shirt and a bright yellow jacket",
+            "tone": "white"
           },
           {
-            "title": "Gemini AI Copilot Automation",
-            "summary": "AI workflows that allow your marketing team to prompt layout adjustments, new pages, and content updates safely.",
-            "tag": "AI Workflows",
-            "deliverables": "Google Gemini 2.5 SDK, CLI assistant, prompt API endpoint"
-          }
-        ]
-      }
-    },
-    {
-      "discriminant": "caseStudies",
-      "value": {
-        "tagline": "Proven Delivery",
-        "heading": "Selected client outcomes",
-        "subtitle": "Tangible business results delivered through standardized web architecture.",
-        "items": [
-          {
-            "client": "Veloce Fleet Logistics",
-            "title": "Global fleet telemetry portal and client tracking interface",
-            "category": "Web Application",
-            "outcome": "Reduced dispatch latency by 44% with zero downtime across 12 countries",
-            "link": "#"
+            "title": "Productions",
+            "summary": "Full shoots for brands. We take care of the whole day, so you can look after your brand.",
+            "points": ["Concept and planning", "Styling", "Shooting", "Final edit"],
+            "image": "/src/assets/pages/home/canal-shoot.jpg",
+            "alt": "Three men in an open classic car on an Amsterdam street during an underwear shoot",
+            "tone": "grey"
           },
           {
-            "client": "Nordic FinTech Group",
-            "title": "Institutional compliance portal and multi-region marketing hub",
-            "category": "Financial Infrastructure",
-            "outcome": "Migrated from monolithic WordPress to Astro, cutting page weight by 82%",
-            "link": "#"
-          },
-          {
-            "client": "Kroma Private Equity",
-            "title": "Portfolio performance analytics and real-time reporting dashboard",
-            "category": "Design System",
-            "outcome": "Adopted by 12 portfolio companies in under 90 days with uniform brand parity",
-            "link": "#"
-          },
-          {
-            "client": "Aether Health Systems",
-            "title": "Secure patient portal and provider communication engine",
-            "category": "Healthcare IT",
-            "outcome": "Accelerated load times by 65% while maintaining strict HIPAA compliance protocols",
-            "link": "#"
+            "title": "Strategy",
+            "summary": "Who are you talking to, and what should they do next? We work that out before the camera comes out.",
+            "points": ["Brand positioning", "Audience targeting", "Campaign strategy", "Goals"],
+            "image": "/src/assets/pages/home/strategy-talk.jpg",
+            "alt": "Two men in conversation in front of a wall of football portraits",
+            "tone": "ink"
           }
         ]
       }
@@ -119,74 +114,30 @@
     {
       "discriminant": "testimonials",
       "value": {
-        "tagline": "Client Trust",
-        "heading": "What engineering and product leaders say",
+        "heading": "Clients [talk]",
         "items": [
-          {
-            "quote": "Standard Agency delivered our entire marketing platform and Keystatic CMS in two sprints. Our content editors publish daily without touching Git or contacting an engineer.",
-            "author": "Elena Rostova",
-            "role": "VP of Product",
-            "company": "Veloce Logistics"
-          },
-          {
-            "quote": "The cleanest TypeScript and Astro codebase we have seen from an external partner. The Gemini prompt tools made post-launch copy and layout iteration almost instantaneous.",
-            "author": "Marcus Lindqvist",
-            "role": "Chief Technology Officer",
-            "company": "Nordic FinTech"
-          }
+          { "quote": "1.4 million TikTok streams in our first month!", "author": "Rijk Groeneveld", "company": "James Horeca", "language": "en" },
+          { "quote": "Outofthebocking is mega creatief, flexibel, en weet met de juiste vibe jouw doelgroep te pakken met catchy video’s.", "author": "Sjoerd Jonkers", "company": "Club 204", "language": "nl" },
+          { "quote": "Very good value for money, with a great balance between creativity and a strong business sense. Axel is definitely recommended!", "author": "Kees Mirande", "company": "Smeerkees", "language": "en" },
+          { "quote": "Zeer tevreden met de diensten van het hele team van outside The Bock. Aangename mensen om mee te werken, zeer professioneel en creatief!", "author": "Steven M", "company": "Redefined Barbers", "language": "nl" }
         ]
       }
     },
     {
-      "discriminant": "pricing",
+      "discriminant": "about",
       "value": {
-        "tagline": "Predictable Engagements",
-        "heading": "Transparent scopes with zero surprise hourly fees",
-        "subtitle": "Choose between focused two-week sprints, full-scale platform engineering, or inline micro-scopes.",
-        "items": [
-          {
-            "name": "Sprint Framework",
-            "price": "$6,500",
-            "period": "/ two-week sprint",
-            "description": "Fast-track marketing site launch, landing page system, and Keystatic CMS setup.",
-            "isPopular": false,
-            "featuresList": "Full Astro 7 architecture\nCustom Keystatic block builder\nGemini copilot integration\nCore Web Vitals guarantee\n2-week turnaround",
-            "ctaLabel": "Book a Sprint",
-            "ctaLink": "#contact"
-          },
-          {
-            "name": "Full Platform Build",
-            "price": "$18,000",
-            "period": "/ fixed engagement",
-            "description": "Comprehensive digital platform with bespoke UI design system, content modeling, and AI workflows.",
-            "isPopular": true,
-            "featuresList": "Dedicated lead engineer & designer\nComplete bespoke UI & layout system\nAdvanced Keystatic workflows\nCustom Gemini AI prompt workflows\n30-day post-launch warranty",
-            "ctaLabel": "Start Platform Engagement",
-            "ctaLink": "#contact"
-          },
-          {
-            "name": "Enterprise Retainer",
-            "price": "$12,000",
-            "period": "/ month",
-            "description": "Ongoing dedicated engineering team for continuous architecture iteration, security, and scaling.",
-            "isPopular": false,
-            "featuresList": "Dedicated engineering squad\nPriority 4-hour SLA response\nContinuous performance audits\nAdvanced multi-region edge deployment\nCustom AI copilot training",
-            "ctaLabel": "Secure Retainer",
-            "ctaLink": "#contact"
-          }
-        ]
+        "heading": "Truffles, prosecco, [content]",
+        "body": "Axel was born and raised in Amsterdam. At 18 he launched Double Truffle, a brand of truffle dishes. At 20 he started a prosecco label, La Collina d’Oro. In both, marketing was the part he loved most.\n\nSo he made that the job. Outside The Bock began with just him and is now a small, hands-on crew.\n\nIn a world full of AI, we film real people. Every client gets a plan made from scratch.",
+        "image": "/src/assets/pages/home/axel.jpg",
+        "alt": "Axel, founder of Outside The Bock, sitting in a chair in a dark shirt"
       }
     },
     {
-      "discriminant": "ctaBanner",
+      "discriminant": "contact",
       "value": {
-        "heading": "Wawan ganteng punya mazada 2",
-        "subtitle": "Get in touch with our engineering team for an architecture walkthrough, or launch the Keystatic Admin to start editing content right now.",
-        "primaryCtaText": "Schedule Technical Review",
-        "primaryCtaLink": "#contact",
-        "secondaryCtaText": "Explore Keystatic Admin",
-        "secondaryCtaLink": "/keystatic",
-        "position": "dark-panel"
+        "heading": "This space is [yours]",
+        "intro": "Tell us what you want filmed. Two sentences is enough to start.",
+        "defaultNeed": "social"
       }
     }
   ]

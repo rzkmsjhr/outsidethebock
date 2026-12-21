@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "@fontsource-variable/anybody/wdth.css";
+@import "@fontsource-variable/schibsted-grotesk/wght.css";
 @plugin "@tailwindcss/typography";
 
 /*
@@ -14,31 +16,31 @@
   --color-white: #fff;
   --color-black: #000;
 
-  /* Neutral: text, surfaces, borders (default: Tailwind slate) */
-  --color-neutral-50: oklch(98.4% 0.003 247.858);
-  --color-neutral-100: oklch(96.8% 0.007 247.896);
-  --color-neutral-200: oklch(92.9% 0.013 255.508);
-  --color-neutral-300: oklch(86.9% 0.022 252.894);
-  --color-neutral-400: oklch(70.4% 0.04 256.788);
-  --color-neutral-500: oklch(55.4% 0.046 257.417);
-  --color-neutral-600: oklch(44.6% 0.043 257.281);
-  --color-neutral-700: oklch(37.2% 0.044 257.287);
-  --color-neutral-800: oklch(27.9% 0.041 260.031);
-  --color-neutral-900: oklch(20.8% 0.042 265.755);
-  --color-neutral-950: oklch(12.9% 0.042 264.695);
+  /* Neutral: studio grey to ink, with a trace of green (DESIGN.md) */
+  --color-neutral-50: #f6f7f5;
+  --color-neutral-100: #eaece8;
+  --color-neutral-200: #d9dcd6;
+  --color-neutral-300: #c0c5bc;
+  --color-neutral-400: #989e94;
+  --color-neutral-500: #6b7068;
+  --color-neutral-600: #525750;
+  --color-neutral-700: #3b3f39;
+  --color-neutral-800: #242723;
+  --color-neutral-900: #121411;
+  --color-neutral-950: #080907;
 
-  /* Brand: accents, highlights, featured states (default: Tailwind indigo) */
-  --color-brand-50: oklch(96.2% 0.018 272.314);
-  --color-brand-100: oklch(93% 0.034 272.788);
-  --color-brand-200: oklch(87% 0.065 274.039);
-  --color-brand-300: oklch(78.5% 0.115 274.713);
-  --color-brand-400: oklch(67.3% 0.182 276.935);
-  --color-brand-500: oklch(58.5% 0.233 277.117);
-  --color-brand-600: oklch(51.1% 0.262 276.966);
-  --color-brand-700: oklch(45.7% 0.24 277.023);
-  --color-brand-800: oklch(39.8% 0.195 277.366);
-  --color-brand-900: oklch(35.9% 0.144 278.697);
-  --color-brand-950: oklch(25.7% 0.09 281.288);
+  /* Brand: chroma green. Surfaces only, always with ink on top. */
+  --color-brand-50: #e6ffee;
+  --color-brand-100: #c4fbd6;
+  --color-brand-200: #8ff3b1;
+  --color-brand-300: #4be687;
+  --color-brand-400: #17db62;
+  --color-brand-500: #00d14f;
+  --color-brand-600: #00a640;
+  --color-brand-700: #007a30;
+  --color-brand-800: #046128;
+  --color-brand-900: #075023;
+  --color-brand-950: #002d12;
 
   /* Status colors */
   --color-success-50: oklch(97.9% 0.021 166.113);
@@ -76,8 +78,15 @@
   --color-danger-950: oklch(27.1% 0.105 12.094);
 
   /* Typography */
-  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: 'Anybody Variable', 'Arial Narrow', Impact, sans-serif;
+  --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --ease-out-hard: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@view-transition {
+  navigation: auto;
 }
 
 @layer base {
@@ -86,8 +95,129 @@
   }
 
   body {
-    @apply font-sans antialiased text-neutral-800 bg-white selection:bg-neutral-900 selection:text-white;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    @apply font-sans antialiased text-neutral-900 bg-neutral-100 selection:bg-brand-500 selection:text-neutral-900;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    overflow-x: clip;
+  }
+
+  a[href],
+  button,
+  summary,
+  select,
+  label:has(input[type='radio'], input[type='checkbox']) {
+    cursor: pointer;
+  }
+  :disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+/*
+ * Stretch type (DESIGN.md "Headlines"). Two cuts only: condensed (62%) and wide (150%).
+ * Every [data-stretch] starts condensed and opens to its final cut once, when it scrolls
+ * into view: src/scripts/type.ts sets data-out. Same start, same speed, everywhere.
+ * Without JavaScript the final cut is simply there.
+ */
+@utility type-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 62%;
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: 0.012em;
+}
+
+@layer components {
+  [data-stretch] {
+    font-stretch: var(--cut, 150%);
+    transition: font-stretch 1s var(--ease-out-hard);
+  }
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    [data-stretch]:not([data-out]) {
+      font-stretch: 62%;
+    }
+  }
+
+  /* A headline is sized for its stretched width, so opening up never moves anything. */
+  :has(> [data-lockup]) {
+    container-type: inline-size;
+  }
+  [data-lockup] {
+    display: block;
+    white-space: nowrap;
+    font-size: min(1em, calc(100cqi / var(--em)));
+    letter-spacing: 0.012em; /* again, so it follows this size */
+  }
+  @media (width < 40rem) {
+    [data-lockup][data-long] {
+      font-size: min(1em, calc(100cqi / var(--em-stack)));
+    }
+    [data-lockup][data-long] [data-stretch] {
+      display: block;
+    }
+  }
+
+  /* A hero line: src/scripts/type.ts picks the cut that fills the column. */
+  [data-fit] {
+    --cut: 62%;
+    display: block;
+    width: max-content;
+    max-width: none;
+    white-space: nowrap;
+    letter-spacing: 0.012em;
+  }
+  [data-measuring],
+  [data-measuring] * {
+    transition: none !important;
+  }
+
+  /* Hero photos: hard cuts, once. The last frame stays on top. */
+  [data-cut] {
+    opacity: 0;
+    animation: cut 1ms linear calc(350ms + var(--i) * 480ms) forwards;
+  }
+
+  /* Service cards pile up on screens tall enough to hold a whole card. */
+  @media (min-width: 64rem) and (min-height: 43rem) {
+    [data-stack] {
+      position: sticky;
+      top: calc(6rem + var(--i) * 1.1rem);
+      rotate: var(--tilt, 0deg);
+    }
+  }
+}
+
+@keyframes cut {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-stack] {
+    rotate: none !important;
+  }
+  @view-transition {
+    navigation: none;
   }
 }
 

@@ -1,0 +1,19 @@
+---
+/**
+ * Atom: the four tracking crosses of a green screen. On a film set they tell the
+ * editor where the replaced image goes. Decorative. The parent must be `relative`.
+ */
+interface Props {
+  class?: string;
+}
+const { class: className = 'inset-4' } = Astro.props;
+const corners = ['top-0 left-0', 'top-0 right-0', 'bottom-0 left-0', 'bottom-0 right-0'];
+---
+
+<div aria-hidden="true" class:list={['pointer-events-none absolute text-neutral-900', className]}>
+  {corners.map((corner) => (
+    <svg class:list={['absolute size-5', corner]} viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3">
+      <path d="M10 0v20M0 10h20"></path>
+    </svg>
+  ))}
+</div>

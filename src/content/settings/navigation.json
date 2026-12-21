@@ -1,29 +1,9 @@
 {
   "links": [
-    {
-      "label": "Services",
-      "href": "/#services"
-    },
-    {
-      "label": "Work",
-      "href": "/#work"
-    },
-    {
-      "label": "Blog",
-      "href": "/blog/"
-    },
-    {
-      "label": "Pricing",
-      "href": "/#pricing"
-    },
-    {
-      "label": "Contact",
-      "href": "/#contact"
-    }
+    { "label": "Work", "href": "/#work" },
+    { "label": "Services", "href": "/#services" },
+    { "label": "Trade fairs", "href": "/trade-fairs/" },
+    { "label": "About", "href": "/#about" }
   ],
-  "ctaButton": {
-    "label": "Start a Project",
-    "href": "/#contact"
-  },
-  "footerNotice": "© 2026 Standard Agency Framework. Built for speed and craftsmanship."
+  "ctaButton": { "label": "Plan a shoot", "href": "/contact/" }
 }

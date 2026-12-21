@@ -6,13 +6,15 @@ export const reader = createReader(process.cwd(), keystaticConfig);
 export type PageSection = {
   discriminant:
     | 'hero'
+    | 'proof'
+    | 'feed'
+    | 'spotlight'
+    | 'work'
     | 'services'
-    | 'features'
-    | 'stats'
-    | 'caseStudies'
+    | 'deliverables'
     | 'testimonials'
-    | 'pricing'
-    | 'ctaBanner'
+    | 'about'
+    | 'contact'
     | 'richText';
   value: Record<string, any>;
 };
@@ -40,6 +42,17 @@ export async function getAllPages() {
     return pages;
   } catch (error) {
     console.error('Error reading all pages:', error);
+    return [];
+  }
+}
+
+/** Client cases in the order set in the CMS. */
+export async function getCases() {
+  try {
+    const cases = await reader.collections.cases.all();
+    return cases.sort((a, b) => (a.entry.order ?? 99) - (b.entry.order ?? 99));
+  } catch (error) {
+    console.error('Error reading cases:', error);
     return [];
   }
 }

@@ -1,10 +1,10 @@
 ---
 /**
- * Atom: the outer shell of every page section. It sets the background tone,
- * the vertical rhythm, and the bottom divider, and wraps its content in a Container.
+ * Atom: the outer shell of every page section. It sets the background tone and the
+ * vertical rhythm, and wraps its content in a Container.
  *
- * Tones:    default (white) · muted (neutral-50) · inverse (neutral-900)
- * Spacing:  md (py-16) · lg (py-20, the default) · xl (py-20 lg:py-28)
+ * Tones:    default (studio grey) · white · inverse (ink) · green (chroma)
+ * Spacing:  none · md · lg (the default) · xl
  */
 import Container from './Container.astro';
 import { cn, cva, type VariantProps } from '../../lib/cn';
@@ -12,22 +12,19 @@ import { cn, cva, type VariantProps } from '../../lib/cn';
 export const sectionVariants = cva('', {
   variants: {
     tone: {
-      default: 'bg-white',
-      muted: 'bg-neutral-50',
+      default: 'bg-neutral-100',
+      white: 'bg-white',
       inverse: 'bg-neutral-900 text-white',
+      green: 'bg-brand-500 text-neutral-900',
     },
     spacing: {
-      md: 'py-16',
-      lg: 'py-20',
-      xl: 'py-20 lg:py-28',
+      none: '',
+      md: 'py-16 lg:py-24',
+      lg: 'py-20 lg:py-32',
+      xl: 'py-24 lg:py-44',
     },
-    divider: { true: 'border-b', false: '' },
   },
-  compoundVariants: [
-    { tone: ['default', 'muted'], divider: true, class: 'border-neutral-200/80' },
-    { tone: 'inverse', divider: true, class: 'border-neutral-800' },
-  ],
-  defaultVariants: { tone: 'default', spacing: 'lg', divider: true },
+  defaultVariants: { tone: 'default', spacing: 'lg' },
 });
 
 interface Props extends VariantProps<typeof sectionVariants> {
@@ -36,10 +33,10 @@ interface Props extends VariantProps<typeof sectionVariants> {
   class?: string;
 }
 
-const { id, tone, spacing, divider, width = 'page', class: className } = Astro.props;
+const { id, tone, spacing, width = 'page', class: className } = Astro.props;
 ---
 
-<section id={id} class={cn(sectionVariants({ tone, spacing, divider }), className)}>
+<section id={id} class={cn(sectionVariants({ tone, spacing }), className)}>
   <Container width={width}>
     <slot />
   </Container>

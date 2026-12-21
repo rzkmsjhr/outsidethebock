@@ -1,0 +1,23 @@
+{
+  "name": "Peerenboom Fietsen",
+  "shortName": "Peerenboom",
+  "order": 4,
+  "industry": "Bike shop",
+  "services": ["Social media", "Strategy", "Content creation"],
+  "headline": "A local shop goes [national]",
+  "summary": "A bike shop with hundreds of thousands of views a month, because we film the people who work there.",
+  "resultValue": "3 channels",
+  "resultLabel": "Instagram, Facebook and TikTok, together good for hundreds of thousands of views a month",
+  "body": "It started with a plan for Instagram and grew to Facebook and TikTok. Some videos took off on Facebook, while the short, quick ones found their place on TikTok.\n\nThe idea behind all of it is simple: put the people of the shop in front of the camera. They show the bikes, explain the repairs and tell their own stories.",
+  "cover": "/src/assets/cases/peerenboom-fietsen/bike-overhead.jpg",
+  "coverAlt": "Man lifting a yellow racing bike above his head outside the shop",
+  "gallery": [
+    { "image": "/src/assets/cases/peerenboom-fietsen/shop-floor.jpg", "alt": "Man sitting on a stool between the bikes on the shop floor" },
+    { "image": "/src/assets/cases/peerenboom-fietsen/chain-check.jpg", "alt": "Hand holding a red measuring tool next to a bicycle wheel" },
+    { "image": "/src/assets/cases/peerenboom-fietsen/counter.jpg", "alt": "Two men talking at the workshop counter" }
+  ],
+  "videos": [
+    { "title": "Peerenboom company video", "vimeoId": "1115813860", "length": "1:24", "portrait": false, "poster": "/src/assets/cases/peerenboom-fietsen/company-video.jpg" },
+    { "title": "Peerenboom social media video", "vimeoId": "1115816073", "length": "1:05", "portrait": true, "poster": "/src/assets/cases/peerenboom-fietsen/social-video.jpg" }
+  ]
+}

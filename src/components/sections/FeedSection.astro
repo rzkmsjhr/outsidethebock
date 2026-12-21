@@ -1,0 +1,79 @@
+---
+/**
+ * Endless row of photos and reels. A tile with a video file plays by itself, muted, while
+ * it is on screen. Instagram does not allow autoplay in its own embeds, so the reel has to
+ * be uploaded as a file. Without a file the tile shows its photo.
+ */
+import { sectionVariants } from '../atoms/Section.astro';
+import Container from '../atoms/Container.astro';
+import Heading from '../atoms/Heading.astro';
+import Button, { buttonVariants } from '../atoms/Button.astro';
+import Media from '../atoms/Media.astro';
+import BreakoutText from '../atoms/BreakoutText.astro';
+import { resolveImage } from '../../lib/media';
+import { cn } from '../../lib/cn';
+
+interface Item {
+  image: string | null;
+  alt: string;
+  kind?: 'photo' | 'reel';
+  video?: string | null;
+  link?: string | null;
+}
+interface Props {
+  heading?: string;
+  linkText?: string;
+  linkUrl?: string | null;
+  items?: Item[];
+}
+
+const { heading, linkText, linkUrl, items = [] } = Astro.props;
+// A reel is watched, a photo is seen.
+const action = (item: Item) => (item.video || item.kind === 'reel' ? 'Watch on Instagram' : 'See on Instagram');
+const tiles = items.flatMap((item) => {
+  const photo = resolveImage(item.image);
+  return photo ? [{ ...item, ratio: Math.min(0.8, Math.max(0.62, photo.width / photo.height)) }] : [];
+});
+// Big and small take turns. With an odd number, the last tile sits in between, so the
+// row still alternates where the end meets the start.
+const size = (i: number) =>
+  i === tiles.length - 1 && i % 2 === 0 && i > 0 ? { scale: 0.95, class: 'pt-3' } : i % 2 === 0 ? { scale: 1, class: 'pt-6' } : { scale: 0.9, class: '' };
+---
+
+{tiles.length > 0 && (
+  <section id="feed" class={cn(sectionVariants({ tone: 'inverse' }), 'overflow-x-clip pt-4 lg:pt-8')} data-feed>
+    <Container>
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+        {heading && <Heading tone="inverse" class="lg:col-span-8"><BreakoutText text={heading} /></Heading>}
+        <div class="flex flex-wrap items-center gap-x-8 gap-y-3 lg:col-span-4 lg:justify-end">
+          {linkText && linkUrl && <Button href={linkUrl} variant="link" rel="noopener">{linkText}</Button>}
+          <button type="button" data-feed-toggle hidden class={cn(buttonVariants({ variant: 'inverse', size: 'sm' }), 'min-w-24')}>Pause</button>
+        </div>
+      </div>
+    </Container>
+
+    <ul data-feed-track class="mt-12 flex items-start overflow-x-auto [--tile:clamp(19rem,33vw,31rem)] lg:mt-16">
+      {tiles.map((item, i) => {
+        const Tag = item.link ? 'a' : 'div';
+        return (
+          <li data-feed-tile class:list={['shrink-0 pr-4 lg:pr-7', size(i).class]}>
+            <Tag
+              {...(item.link ? { href: item.link, rel: 'noopener', 'aria-label': `${item.alt}. ${action(item)}`, draggable: 'false' } : {})}
+              class="group relative block overflow-hidden bg-neutral-700"
+              style={`height: calc(var(--tile) * ${size(i).scale}); aspect-ratio: ${item.ratio.toFixed(3)}`}
+            >
+              <Media src={item.image} alt={item.link ? '' : item.alt} sizes="(min-width: 1024px) 26vw, 15rem" widths={[300, 480, 720, 1080]} class="absolute inset-0 size-full object-cover select-none" />
+              {item.video && <video data-feed-video src={item.video} muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" class="absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-300 data-on:opacity-100" />}
+              {item.link && <span aria-hidden="true" class="absolute bottom-0 left-0 bg-white px-4 py-2.5 font-bold text-neutral-900 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100">{action(item)}</span>}
+            </Tag>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+)}
+
+<script>
+  import { startFeed } from '../../scripts/feed';
+  document.querySelectorAll<HTMLElement>('[data-feed]').forEach(startFeed);
+</script>

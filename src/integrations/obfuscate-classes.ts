@@ -19,6 +19,7 @@
  * request would still carry the original names. The integration checks this and
  * skips itself otherwise (e.g. staging builds with ENABLE_AI_COPILOT=true).
  */
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -157,6 +158,10 @@ export default function obfuscateClasses(opts: ObfuscateClassesOptions): AstroIn
         const map = ctx.classMap;
 
         // 3. Rewrite CSS files, then each page's markup and inline styles.
+        // The server tells browsers to keep /_astro files for a year. Astro named the CSS file
+        // before the classes were renamed, so its name can stay the same while its content
+        // changes. The version in the link stops a returning visitor from using the old file.
+        const versions = new Map<string, string>();
         const rewriteCss = (text: string, file: string) => transformCssPostcss(text, file, map, { sourcemap: false }).transformed;
         let before = 0;
         let after = 0;
@@ -165,14 +170,16 @@ export default function obfuscateClasses(opts: ObfuscateClassesOptions): AstroIn
           before += text.length;
           after += next.length;
           fs.writeFileSync(file, next);
+          versions.set(path.basename(file), createHash('sha256').update(next).digest('hex').slice(0, 10));
         }
         for (const [file, page] of html) {
-          const next = eachPart(
+          let next = eachPart(
             page,
             (markup) => transformHtml(markup, file, map, { sourcemap: false }).transformed,
             (style) => rewriteCss(style, file),
             () => {},
           );
+          for (const [name, version] of versions) next = next.replaceAll(`${name}"`, `${name}?v=${version}"`);
           before += page.length;
           after += next.length;
           fs.writeFileSync(file, next);

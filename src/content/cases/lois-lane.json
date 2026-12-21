@@ -1,0 +1,18 @@
+{
+  "name": "Lois Lane",
+  "shortName": "Lois Lane",
+  "order": 3,
+  "industry": "Music",
+  "services": ["Social media", "Content creation", "Strategy"],
+  "headline": "Forty years on [stage]",
+  "summary": "We run the social media of Dutch pop duo Lois Lane, mixing archive footage with what happens on stage today.",
+  "resultValue": "40 years",
+  "resultLabel": "of Lois Lane, told in one content series",
+  "body": "Lois Lane wanted a stronger presence online and full rooms at their shows, with stories instead of ads.\n\nWe mix their past with the present: throwbacks, close-up concert clips, moments backstage and personal stories.\n\nFor their anniversary we made the series 40 Years of Lois Lane, with archive footage nobody had seen before. Their channels reach hundreds of thousands of views a month, and shows have sold out.",
+  "cover": "/src/assets/cases/lois-lane/duo.jpg",
+  "coverAlt": "Black and white portrait of the two singers of Lois Lane",
+  "gallery": [
+    { "image": "/src/assets/cases/lois-lane/portrait.jpg", "alt": "The two singers of Lois Lane in black, one leaning on the other’s shoulder" }
+  ],
+  "videos": []
+}

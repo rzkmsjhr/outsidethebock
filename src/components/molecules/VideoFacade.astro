@@ -1,0 +1,56 @@
+---
+/**
+ * Molecule: a Vimeo video. Only the still loads with the page. The player (and any
+ * request to Vimeo) starts after a click, with tracking switched off (dnt=1).
+ */
+import Media from '../atoms/Media.astro';
+
+interface Props {
+  title: string;
+  vimeoId: string;
+  length?: string;
+  portrait?: boolean;
+  poster: string | null | undefined;
+}
+
+const { title, vimeoId, length, portrait = false, poster } = Astro.props;
+const id = /^\d+$/.test(vimeoId) ? vimeoId : '';
+---
+
+{id && (
+  <figure class:list={[portrait ? 'w-full max-w-sm' : 'w-full']} data-video={id} data-title={title}>
+    <div class="relative overflow-hidden bg-neutral-900" style={`aspect-ratio: ${portrait ? '9 / 16' : '16 / 9'}`} data-video-stage>
+      <button type="button" class="group absolute inset-0 block size-full text-left focus-visible:-outline-offset-8 text-white" data-video-play>
+        <Media src={poster} alt="" sizes={portrait ? '24rem' : '(min-width: 1024px) 60vw, 100vw'} class="size-full object-cover" />
+        <span class="absolute bottom-0 left-0 flex min-h-14 items-center bg-white px-5 text-lg font-bold text-neutral-900 transition-colors group-hover:bg-brand-500 group-active:bg-brand-400">
+          Play video{length && <span class="ml-3 font-medium tabular-nums">{length}</span>}
+          <span class="sr-only">: {title}</span>
+        </span>
+      </button>
+      <p data-video-note hidden class="absolute inset-0 grid place-content-center gap-2 p-6 text-center text-lg text-white">
+        <span>Loading the video from Vimeo.</span>
+        <a href={`https://vimeo.com/${id}`} rel="noopener" class="inline-flex min-h-11 items-center justify-center font-bold underline decoration-2 underline-offset-[6px]">Nothing here? Open it on Vimeo</a>
+      </p>
+    </div>
+    <figcaption class="mt-3 text-base font-medium">{title}</figcaption>
+  </figure>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-video]').forEach((figure) => {
+    figure.querySelector('[data-video-play]')?.addEventListener('click', () => {
+      const stage = figure.querySelector<HTMLElement>('[data-video-stage]');
+      if (!stage) return;
+      const frame = document.createElement('iframe');
+      frame.src = `https://player.vimeo.com/video/${figure.dataset.video}?autoplay=1&dnt=1`;
+      frame.title = figure.dataset.title ?? 'Video';
+      frame.allow = 'autoplay; fullscreen; picture-in-picture';
+      frame.className = 'absolute inset-0 size-full';
+      // The note stays behind the player: it shows while loading and when Vimeo is blocked.
+      stage.querySelector<HTMLElement>('[data-video-note]')!.hidden = false;
+      stage.querySelector('[data-video-play]')?.remove();
+      stage.append(frame);
+      frame.focus();
+    });
+  });
+</script>

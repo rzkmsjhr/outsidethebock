@@ -49,10 +49,12 @@ const cmsGateRoute = () => ({
   },
 });
 
-// Content pages built from src/content/pages/*.json and src/content/posts/*.mdoc.
+// Content pages built from src/content/pages/*.json, cases/*.json and posts/*.mdoc.
+// The blog routes only exist when src/pages/_blog is renamed back to src/pages/blog.
 const CONTENT_ROUTES = new Set([
   'src/pages/index.astro',
   'src/pages/[...slug].astro',
+  'src/pages/work/[slug].astro',
   'src/pages/blog/index.astro',
   'src/pages/blog/[slug].astro',
   'src/pages/blog/category/[category].astro',

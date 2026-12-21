@@ -1,10 +1,14 @@
 {
-  "agencyName": "Standard Agency",
-  "tagline": "Digital systems and bespoke product engineering.",
-  "contactEmail": "hello@standardagency.dev",
-  "contactPhone": "+1 (555) 234-5678",
-  "location": "San Francisco & Remote",
-  "siteDescription": "Standard Agency builds fast, Git-backed marketing sites and web platforms with Astro and Keystatic CMS.",
-  "defaultOgImage": "",
-  "socialProfiles": []
+  "agencyName": "Outside The Bock",
+  "tagline": "Reels, aftermovies, shoots and monthly social media.",
+  "contactEmail": "outsidethebock@gmail.com",
+  "contactPhone": "+31 6 17318495",
+  "location": "Marnixplein 2B",
+  "registration": "92781217",
+  "siteDescription": "Outside The Bock makes reels, aftermovies, shoots and trade-fair content, and runs the social media of 10 clients every month.",
+  "defaultOgImage": "/og.jpg",
+  "socialProfiles": [
+    "https://www.instagram.com/outsidethebock_/",
+    "https://www.linkedin.com/company/outside-the-bock/"
+  ]
 }

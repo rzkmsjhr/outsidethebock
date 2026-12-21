@@ -103,8 +103,8 @@ In the form, add `<Turnstile />` (`src/components/atoms/Turnstile.astro`), send 
 **CSP for public pages:**
 
 - `script-src 'self'` plus the **SHA-256 hash of each inline script** the build produces, plus only the hosts actually configured (Google Tag Manager, CookieYes, Cloudflare Turnstile). No `'unsafe-inline'` for scripts.
-- `style-src 'self' 'unsafe-inline' fonts.googleapis.com`. Inline styles are allowed because the CookieYes banner injects them. Styles can't run code.
-- `img-src 'self' data: blob: https:` · `connect-src` limited to the analytics and consent hosts · `frame-src` only Turnstile · `object-src 'none'` · `base-uri 'self'` · `form-action 'self'` · `upgrade-insecure-requests` on production HTTPS.
+- `style-src 'self' 'unsafe-inline'` · `font-src 'self' data:` (fonts are self-hosted). Inline styles are allowed because the CookieYes banner injects them. Styles can't run code.
+- `img-src 'self' data: blob: https:` · `connect-src` limited to the analytics and consent hosts · `frame-src` only the Vimeo player (case videos, after a click) and Turnstile · `object-src 'none'` · `base-uri 'self'` · `form-action 'self'` · `upgrade-insecure-requests` on production HTTPS.
 
 The **CMS** gets a minimal CSP (`frame-ancestors 'none'; base-uri 'self'; object-src 'none'`) because Keystatic injects scripts and styles at runtime. It's protected by the gate and GitHub auth instead. **API** responses get `default-src 'none'`.
 

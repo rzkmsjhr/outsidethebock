@@ -1,0 +1,26 @@
+---
+/**
+ * Atom: the text logo. "Bock" starts inside a green box and walks out of it.
+ * A proposal: the client's goat logo stays available until this is approved.
+ */
+interface Props {
+  tone?: 'default' | 'inverse';
+  href?: string;
+}
+const { tone = 'default', href = '/' } = Astro.props;
+---
+
+<a
+  href={href}
+  aria-label="Outside The Bock, home"
+  class:list={[
+    'type-display group inline-flex min-h-11 items-center gap-2 text-[1.0625rem] leading-[0.94] max-[359px]:text-[0.875rem]',
+    tone === 'inverse' ? 'text-white' : 'text-neutral-900',
+  ]}
+>
+  <span aria-hidden="true" class="block text-right tracking-normal" style="font-stretch: 82%">Outside<br />the</span>
+  <span aria-hidden="true" class="relative block text-[2em] leading-none" style="font-stretch: 130%">
+    <span class="absolute -inset-y-1 -left-1.5 w-[1.3em] bg-brand-500"></span>
+    <span class="relative"><span class="text-neutral-900">B</span>ock</span>
+  </span>
+</a>

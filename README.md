@@ -1,8 +1,16 @@
-# Agency Standardization Framework: Astro + Keystatic + AI Copilot
+# Outside The Bock
 
-A production-grade, standardized digital agency framework built with **Astro 7**, **Keystatic CMS**, **Tailwind CSS v4**, and an **AI Copilot** powered by Google Gemini or Anthropic Claude.
+The website of Outside The Bock (reels, aftermovies, trade-fair content and monthly social media). Built on the agency starter: **Astro 7**, **Keystatic CMS**, **Tailwind CSS v4** and an **AI Copilot** (Google Gemini or Anthropic Claude).
 
-Engineered for rapid client delivery, zero database maintenance, drag-and-drop CMS management, and instant prompt-driven content and layout adaptation.
+| Change | Where |
+|---|---|
+| Text and sections of a page | Keystatic → Pages, or `src/content/pages/*.json` |
+| Client cases (`/work/...`) | Keystatic → Client cases, or `src/content/cases/*.json` |
+| Contact details, menu, redirects | Keystatic → Settings |
+| Photos | Upload in Keystatic. They are stored in `src/assets/` and resized at build time. |
+| Colours, type, motion | `DESIGN.md` and `src/styles/global.css` |
+
+Do not run `npm run reset:blank` here: it wipes the content of this site.
 
 ---
 
@@ -81,15 +89,17 @@ Open:
 All pages are assembled from modular section blocks stored as JSON in `src/content/pages/*.json`.
 
 ### Available Standard Blocks:
-* `hero`: Split or centered hero banner with CTA buttons.
-* `services`: Grid or stacked list of agency capabilities.
-* `features`: 2/3-column card features with iconography.
-* `stats`: Light, dark, or bordered metric callouts.
-* `caseStudies`: Portfolio cards with tags, metrics, and case study links.
-* `testimonials`: Client quotes with star ratings and author badges.
-* `pricing`: Dynamic 2/3-column pricing tier cards.
-* `ctaBanner`: High-conversion lead-gen banner.
-* `richText`: Clean typography block for long-form content.
+* `hero`: headline lines stretched to the full width, with a photo leaving its green box.
+* `proof`: view counts. The width of each number follows the views.
+* `feed`: endless slider of photos and reels. A reel uploaded as an MP4 plays by itself, muted.
+* `spotlight`: full green section for one offer, such as trade fairs.
+* `work`: the client list. Reads the `cases` collection by itself.
+* `services`: cards that stack while scrolling.
+* `deliverables`: a plain list of what a client gets.
+* `testimonials`: client quotes, the first one large.
+* `about`: photo and story.
+* `contact`: the form that opens the visitor's own mail app.
+* `richText`: plain text.
 
 ### Adding a New Custom Section:
 Run the agency scaffolder:
@@ -154,4 +164,4 @@ The AI Copilot automatically scopes to whichever page is being viewed via the `p
 
 ## Instructions for AI Coding Agents
 
-See [`AGENTS.md`](AGENTS.md) — it is the single source of truth for agent rules.
+See [`AGENTS.md`](AGENTS.md): it is the single source of truth for agent rules.

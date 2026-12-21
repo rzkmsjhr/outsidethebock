@@ -1,32 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Container from '../components/atoms/Container.astro';
-import Eyebrow from '../components/atoms/Eyebrow.astro';
 import Heading from '../components/atoms/Heading.astro';
 import Text from '../components/atoms/Text.astro';
-import Button from '../components/atoms/Button.astro';
-import { isAiCopilotEnabled } from '../lib/ai/env';
-import { cmsEntryPath, cmsMode } from '../lib/security/cms';
-
-// CMS links show only on Copilot-enabled deployments, and only when the CMS is reachable.
-const showCmsLink = isAiCopilotEnabled() && cmsMode() !== 'disabled';
-const cmsHref = cmsEntryPath();
+import CtaGroup from '../components/molecules/CtaGroup.astro';
+import BreakoutText from '../components/atoms/BreakoutText.astro';
 ---
 
-<Layout title="Page Not Found | Standard Agency" noindex>
-  <Container width="prose" class="min-h-[60vh] flex items-center justify-center py-20">
-    <div class="max-w-md mx-auto text-center">
-      <Eyebrow class="font-mono">Error 404</Eyebrow>
-      <Heading as="h1" size="xl" class="mt-2 mb-4">Page Not Found</Heading>
-      <Text size="sm" class="mb-8">
-        The page you are looking for does not exist or may have been renamed in Keystatic CMS.
-      </Text>
-      <div class="flex items-center justify-center gap-4">
-        <Button href="/" size="sm">Return Home</Button>
-        {showCmsLink && (
-          <Button href={cmsHref} variant="secondary" size="sm">Open Keystatic Admin</Button>
-        )}
-      </div>
-    </div>
+<Layout title="Page not found | Outside The Bock" description="This page does not exist." noindex>
+  <Container class="py-20 lg:py-32">
+    <Heading as="h1" size="2xl"><BreakoutText text="Way too far [outside]" /></Heading>
+    <Text size="lead" tone="default" class="mt-8 max-w-xl text-pretty">This page does not exist. It may have moved when we rebuilt the site.</Text>
+    <CtaGroup class="mt-10" primaryText="Back to the homepage" primaryHref="/" secondaryText="See our work" secondaryHref="/#work" />
   </Container>
 </Layout>

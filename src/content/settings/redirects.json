@@ -1,9 +1,9 @@
 {
   "rules": [
-    {
-      "from": "/old-contact",
-      "to": "/contact",
-      "permanent": true
-    }
+    { "from": "/portfolio-details/no-limit-amsterdam", "to": "/work/no-limit-amsterdam/", "permanent": true },
+    { "from": "/portfolio-details/life-after-football", "to": "/work/life-after-football/", "permanent": true },
+    { "from": "/portfolio-details/lois-lane", "to": "/work/lois-lane/", "permanent": true },
+    { "from": "/portfolio-details/peerenboom-fietsen", "to": "/work/peerenboom-fietsen/", "permanent": true },
+    { "from": "/portfolio-details/legends-football-tournament-curacao", "to": "/work/legends-curacao/", "permanent": true }
   ]
 }

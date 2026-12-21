@@ -27,7 +27,7 @@ const {
 } = Astro.props;
 
 const primaryVariant: ButtonVariant = tone === 'dark' ? 'inverse' : 'primary';
-const secondaryVariant: ButtonVariant = tone === 'dark' ? 'inverse-muted' : 'secondary';
+const secondaryVariant: ButtonVariant = tone === 'dark' ? 'link' : 'secondary';
 ---
 
 {(primaryText || secondaryText) && (

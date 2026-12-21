@@ -1,5 +1,7 @@
 # Blog
 
+> Switched off for Outside The Bock: the routes are in `src/pages/_blog`. To turn it on, rename that folder to `src/pages/blog` and add `posts` and `blog` to `ui.navigation` in `keystatic.config.ts`.
+
 An example blog built on a Keystatic collection. Use it as is, restyle it, or copy the pattern for other collections (news, jobs, case studies).
 
 ## Where things live

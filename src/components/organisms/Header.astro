@@ -1,66 +1,82 @@
 ---
 import { getNavigation, getSiteSettings } from '../../lib/keystatic';
-import { isAiCopilotEnabled } from '../../lib/ai/env';
-import { cmsEntryPath, cmsMode } from '../../lib/security/cms';
-import Button from '../atoms/Button.astro';
-import StatusDot from '../atoms/StatusDot.astro';
+import Button, { buttonVariants } from '../atoms/Button.astro';
 import Container from '../atoms/Container.astro';
-import Brand from '../molecules/Brand.astro';
+import Wordmark from '../atoms/Wordmark.astro';
+import { cn } from '../../lib/cn';
 
 const navigation = await getNavigation();
-const siteSettings = await getSiteSettings();
-// CMS links show only on Copilot-enabled deployments, and only when the CMS is reachable.
-const showCmsBadge = isAiCopilotEnabled() && cmsMode() !== 'disabled';
-const cmsHref = cmsEntryPath();
-
-const agencyName = siteSettings?.agencyName || 'Standard Agency';
-const navLinks = navigation?.links || [
-  { label: 'Services', href: '/#services' },
-  { label: 'Work', href: '/#work' },
-  { label: 'Pricing', href: '/#pricing' },
-  { label: 'Contact', href: '/#contact' },
-];
-
-const ctaButton = navigation?.ctaButton || {
-  label: 'Start Project',
-  href: '/#contact',
-};
+const settings = await getSiteSettings();
+const links = (navigation?.links ?? []).filter((link) => link.label && link.href);
+const cta = navigation?.ctaButton?.label ? navigation.ctaButton : null;
+const email = settings?.contactEmail;
+const phone = settings?.contactPhone;
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const current = (href: string) => (href === path ? 'page' : undefined);
 ---
 
-<header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-neutral-200/80">
+<header class="sticky top-0 z-40 bg-neutral-100">
   <Container>
-    <div class="flex items-center justify-between h-16 sm:h-20">
-      <div class="flex items-center gap-8">
-        <Brand name={agencyName} href="/" />
+    <div class="flex h-18 items-center justify-between gap-3 sm:gap-6 lg:h-20">
+      <Wordmark />
 
-        <nav aria-label="Main" class="hidden md:flex items-center gap-6">
-          {navLinks.map((link) => (
-            <a
-              href={link.href}
-              class="text-sm font-medium text-neutral-600 hover:text-neutral-900 transition-colors"
-            >
-              {link.label}
-            </a>
+      <nav aria-label="Main" class="hidden lg:block">
+        {/* One sentence of links, separated by commas. */}
+        <ul class="flex text-lg font-bold whitespace-nowrap">
+          {links.map((link, i) => (
+            <li class="mr-2 flex items-center">
+              <a
+                href={link.href}
+                aria-current={current(link.href)}
+                class="inline-flex min-h-11 items-center underline decoration-transparent decoration-3 underline-offset-[6px] transition-colors hover:decoration-current active:opacity-70 aria-[current=page]:decoration-brand-500"
+              >{link.label}</a>{i < links.length - 1 && <span aria-hidden="true">,</span>}
+            </li>
           ))}
-        </nav>
-      </div>
+        </ul>
+      </nav>
 
-      <div class="flex items-center gap-3">
-        {showCmsBadge && (
-          <a
-            href={cmsHref}
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-mono font-semibold bg-neutral-100 text-neutral-700 hover:bg-neutral-200 border border-neutral-300 transition-colors"
-            title="Open Keystatic Visual CMS"
-          >
-            <StatusDot size="sm" />
-            Keystatic CMS
-          </a>
-        )}
-
-        <Button href={ctaButton.href} size="sm" class="hidden sm:inline-flex">
-          {ctaButton.label}
-        </Button>
+      <div class="flex items-center gap-2">
+        {cta && <Button href={cta.href} size="sm" class="hidden whitespace-nowrap sm:inline-flex">{cta.label}</Button>}
+        <button type="button" data-menu-open aria-haspopup="dialog" class={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'lg:hidden')}>Menu</button>
       </div>
     </div>
   </Container>
 </header>
+
+<dialog data-menu aria-label="Menu" class="m-0 h-dvh max-h-none w-full max-w-none bg-neutral-900 text-white">
+  <div class="flex min-h-full flex-col px-4 pb-8 sm:px-8">
+    <div class="flex h-18 shrink-0 items-center justify-between">
+      <Wordmark tone="inverse" />
+      <button type="button" data-menu-close autofocus class={cn(buttonVariants({ variant: 'inverse', size: 'sm' }))}>Close</button>
+    </div>
+    <nav aria-label="Mobile" class="my-auto py-10">
+      <ul>
+        {links.map((link) => (
+          <li>
+            <a href={link.href} aria-current={current(link.href)} class="type-display block py-2 text-[clamp(3.5rem,19vw,7rem)] active:text-brand-500 aria-[current=page]:text-brand-500">{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    {cta && <Button href={cta.href} variant="inverse" block>{cta.label}</Button>}
+    <div class="mt-6 flex flex-wrap gap-x-8 text-lg font-bold">
+      {email && <a href={`mailto:${email}`} class="inline-flex min-h-11 items-center underline underline-offset-[6px]">{email}</a>}
+      {phone && <a href={`tel:${phone.replace(/[^\d+]/g, '')}`} class="inline-flex min-h-11 items-center underline underline-offset-[6px]">{phone}</a>}
+    </div>
+  </div>
+</dialog>
+
+<script>
+  // showModal() brings the focus trap, Escape and focus return with it.
+  const menu = document.querySelector<HTMLDialogElement>('[data-menu]');
+  const root = document.documentElement;
+  document.querySelector('[data-menu-open]')?.addEventListener('click', () => {
+    menu?.showModal();
+    root.style.overflow = 'hidden';
+  });
+  menu?.addEventListener('close', () => (root.style.overflow = ''));
+  menu?.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('[data-menu-close], a')) menu.close();
+  });
+  matchMedia('(min-width: 64rem)').addEventListener('change', (query) => query.matches && menu?.close());
+</script>

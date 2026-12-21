@@ -1,0 +1,163 @@
+---
+/**
+ * The last green box is empty: it is the visitor's. The site has no mail server, so
+ * the form writes the message and opens it in the visitor's own mail app. The same
+ * text can be copied, for people whose browser has no mail app.
+ */
+import Section from '../atoms/Section.astro';
+import Heading from '../atoms/Heading.astro';
+import Text from '../atoms/Text.astro';
+import Crosses from '../atoms/Crosses.astro';
+import BreakoutText from '../atoms/BreakoutText.astro';
+import { buttonVariants } from '../atoms/Button.astro';
+import { getSiteSettings } from '../../lib/keystatic';
+import { cn } from '../../lib/cn';
+
+interface Props {
+  heading?: string;
+  intro?: string;
+  defaultNeed?: 'fair' | 'social' | 'shoot' | 'other';
+  as?: 'h1' | 'h2';
+}
+
+const { heading, intro, defaultNeed = 'social', as = 'h2' } = Astro.props;
+const settings = await getSiteSettings();
+const email = settings?.contactEmail ?? '';
+const phone = settings?.contactPhone ?? '';
+
+const needs = [
+  { value: 'fair', label: 'Trade fair or event' },
+  { value: 'social', label: 'Monthly social media' },
+  { value: 'shoot', label: 'Shoot or production' },
+  { value: 'other', label: 'Something else' },
+];
+const field =
+  'block w-full scroll-mt-36 border-2 border-neutral-900 bg-white px-4 py-3 text-lg text-neutral-900 aria-invalid:border-dashed focus-visible:outline-offset-2';
+const error = 'mt-2 block font-bold empty:hidden';
+---
+
+<Section id="contact" tone="green" class="relative py-20 lg:py-28">
+  <Crosses class="inset-5 hidden lg:block" />
+  <div class="relative">
+    {heading && <Heading as={as} size="2xl"><BreakoutText text={heading} /></Heading>}
+
+    <div class="mt-10 grid gap-14 lg:mt-16 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        {intro && <Text size="lead" tone="default" class="text-pretty">{intro}</Text>}
+        <ul class="mt-8 text-lg font-bold">
+          {email && <li><a href={`mailto:${email}`} class="inline-flex min-h-11 items-center underline decoration-2 underline-offset-[6px] hover:decoration-[5px]">{email}</a></li>}
+          {phone && <li><a href={`tel:${phone.replace(/[^\d+]/g, '')}`} class="inline-flex min-h-11 items-center underline decoration-2 underline-offset-[6px] hover:decoration-[5px]">{phone}</a></li>}
+        </ul>
+      </div>
+
+      {email && (
+        <div class="lg:col-span-7 lg:col-start-6">
+          {/* method="dialog" sends nothing: without JavaScript the address on the left is the way in. */}
+          <form method="dialog" novalidate data-brief data-email={email} class="space-y-8">
+            <fieldset>
+              <legend class="mb-3 text-lg font-bold">What do you need?</legend>
+              <div class="grid gap-2 sm:grid-cols-2">
+                {needs.map((need) => (
+                  <label class="flex min-h-14 items-center gap-3 border-2 border-neutral-900 px-4 text-lg font-medium transition-colors hover:bg-white has-checked:bg-neutral-900 has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-4 has-focus-visible:outline-neutral-900">
+                    <input type="radio" name="need" value={need.label} checked={need.value === defaultNeed} class="size-5 shrink-0 accent-brand-500 outline-none" />
+                    {need.label}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="grid gap-8 sm:grid-cols-2">
+              <div>
+                <label for="brief-name" class="mb-2 block text-lg font-bold">Your name</label>
+                <input id="brief-name" name="name" type="text" autocomplete="name" required aria-describedby="brief-name-error" data-error="Fill in your name so we know who to call." class={field} />
+                <span id="brief-name-error" class={error}></span>
+              </div>
+              <div>
+                <label for="brief-when" class="mb-2 block text-lg font-bold">When do you need it? <span class="font-medium">(optional)</span></label>
+                <input id="brief-when" name="when" type="text" class={field} />
+              </div>
+            </div>
+
+            <div>
+              <label for="brief-message" class="mb-2 block text-lg font-bold">What should we film?</label>
+              <textarea id="brief-message" name="message" rows="5" required aria-describedby="brief-message-error" data-error="Write one or two sentences about what you want filmed." class={field}></textarea>
+              <span id="brief-message-error" class={error}></span>
+            </div>
+
+            <div>
+              <button type="submit" class={cn(buttonVariants({ surface: 'green' }))}>Write the email</button>
+              <p class="mt-4 max-w-md">This opens your own mail app with the message ready. You press send.</p>
+            </div>
+          </form>
+
+          <div data-brief-done hidden tabindex="-1" class="mt-10 border-2 border-neutral-900 bg-white p-6 sm:p-8">
+            <Heading as="p" size="md">Your email is ready</Heading>
+            <Text tone="default" class="mt-2">
+              It should be open in your mail app. Nothing there? Copy the message and send it to {email}.
+            </Text>
+            <pre data-brief-text class="mt-5 max-h-64 overflow-auto border-t border-neutral-300 pt-5 font-sans text-base whitespace-pre-wrap" tabindex="0" aria-label="Your message"></pre>
+            <button type="button" data-brief-copy class={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'mt-6')}>Copy message</button>
+            <p data-brief-status role="status" class="mt-3 font-bold empty:hidden"></p>
+          </div>
+        </div>
+      )}
+    </div>
+  </div>
+</Section>
+
+<script>
+  type Field = HTMLInputElement | HTMLTextAreaElement;
+
+  document.querySelectorAll<HTMLFormElement>('[data-brief]').forEach((form) => {
+    const root = form.parentElement!;
+    const done = root.querySelector<HTMLElement>('[data-brief-done]')!;
+    const text = root.querySelector<HTMLElement>('[data-brief-text]')!;
+    const status = root.querySelector<HTMLElement>('[data-brief-status]')!;
+    const required = [...form.querySelectorAll<Field>('[required]')];
+
+    const validate = (field: Field) => {
+      const ok = field.value.trim() !== '';
+      const message = document.getElementById(field.getAttribute('aria-describedby') ?? '');
+      if (ok) field.removeAttribute('aria-invalid');
+      else field.setAttribute('aria-invalid', 'true');
+      if (message) message.textContent = ok ? '' : (field.dataset.error ?? '');
+      return ok;
+    };
+
+    required.forEach((field) =>
+      field.addEventListener('input', () => field.hasAttribute('aria-invalid') && validate(field)),
+    );
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const invalid = required.filter((field) => !validate(field));
+      if (invalid.length) {
+        done.hidden = true;
+        invalid[0]!.focus();
+        return;
+      }
+      const data = new FormData(form);
+      const get = (key: string) => String(data.get(key) ?? '').trim();
+      const body = [get('message'), '', get('when') && `When: ${get('when')}`, `From: ${get('name')}`]
+        .filter((line, i) => i < 2 || line)
+        .join('\n');
+      const subject = `${get('need')}: ${get('name')}`;
+
+      text.textContent = body;
+      status.textContent = '';
+      done.hidden = false;
+      done.focus();
+      location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`;
+    });
+
+    root.querySelector('[data-brief-copy]')?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(text.textContent ?? '');
+        status.textContent = 'Copied.';
+      } catch {
+        getSelection()?.selectAllChildren(text);
+        status.textContent = 'Your browser blocked copying. The message is selected: press Ctrl+C or Cmd+C.';
+      }
+    });
+  });
+</script>
