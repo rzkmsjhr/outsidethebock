@@ -39,7 +39,7 @@ Every push to `master` then goes live by itself.
 
    | Setting | Value |
    |---|---|
-   | Project name | `outside-the-bock` (must match `name` in `wrangler.jsonc`) |
+   | Project name | `outsidethebock` (must match `name` in `wrangler.jsonc`) |
    | Production branch | `master` (Cloudflare suggests `main`) |
    | Build command | `npm run build:cloudflare` |
    | Deploy command | `npx wrangler deploy` |
