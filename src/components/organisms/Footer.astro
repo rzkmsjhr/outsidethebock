@@ -3,7 +3,9 @@ import { getNavigation, getSiteSettings } from '../../lib/keystatic';
 import { isAiCopilotEnabled } from '../../lib/ai/env';
 import { cmsEntryPath, cmsMode } from '../../lib/security/cms';
 import Container from '../atoms/Container.astro';
-import BreakoutText from '../atoms/BreakoutText.astro';
+import { Image } from 'astro:assets';
+import goat from '../../assets/brand/goat.png';
+import { lockup } from '../../lib/breakout';
 
 const navigation = await getNavigation();
 const settings = await getSiteSettings();
@@ -11,6 +13,10 @@ const settings = await getSiteSettings();
 const showCmsLink = isAiCopilotEnabled() && cmsMode() !== 'disabled';
 
 const name = settings?.agencyName || 'Outside The Bock';
+// The last word is wide, as in the logo, and the goat looks out of its O.
+const { parts, line } = lockup(name.replace(/(\S+)$/, '[$1]'));
+const [plain = '', word = ''] = [parts.find((part) => !part.wide)?.text, parts.find((part) => part.wide)?.text];
+const o = word.toLowerCase().indexOf('o');
 const links = (navigation?.links ?? []).filter((link) => link.label && link.href);
 const NETWORKS: Record<string, string> = { 'instagram.com': 'Instagram', 'linkedin.com': 'LinkedIn', 'tiktok.com': 'TikTok' };
 const socials = (settings?.socialProfiles ?? [])
@@ -25,15 +31,15 @@ const link =
 
 <footer class="overflow-hidden bg-neutral-900 text-white">
   <Container>
-    <div class="flex flex-wrap items-end justify-between gap-x-16 gap-y-8 pt-16 lg:pt-20">
-      <div class="text-lg">
-        {settings?.tagline && <p class="max-w-md text-2xl leading-snug font-medium text-pretty">{settings.tagline}</p>}
-        <p class="mt-6 text-neutral-300">
+    <div class="flex flex-wrap items-end justify-between gap-x-16 gap-y-6 pt-12 lg:pt-14">
+      <div>
+        {settings?.tagline && <p class="max-w-md text-xl leading-snug font-medium text-pretty">{settings.tagline}</p>}
+        <p class="mt-3 text-neutral-300">
           {[settings?.location, settings?.registration && `KvK ${settings.registration}`].filter(Boolean).join(', ')}
         </p>
       </div>
       <nav aria-label="Footer">
-        <ul class="flex flex-wrap gap-x-7 text-lg font-bold">
+        <ul class="flex flex-wrap gap-x-6 text-base font-bold">
           {links.map((item) => <li><a href={item.href} class={link}>{item.label}</a></li>)}
           <li><a href="/contact/" class={link}>Contact</a></li>
           {socials.map((item) => <li><a href={item.url} rel="me noopener" class={link}>{item.label}</a></li>)}
@@ -42,10 +48,12 @@ const link =
       </nav>
     </div>
 
-    {/* The last word is wide, as in the logo. The size is an upper limit: the line fills the column. */}
-    <p aria-hidden="true" class="type-display mt-14 text-[20vw] leading-[0.76] lg:mt-20">
-      <BreakoutText text={name.replace(/(\S+)$/, '[$1]')} />
+    {/* The size is an upper limit: the line fills the column. */}
+    <p aria-hidden="true" class="type-display mt-10 text-[20vw] leading-[0.76] lg:mt-12">
+      <span data-lockup style={`--em: ${line}`}>{plain}<span data-stretch>{o < 0 ? word : (
+        <Fragment>{word.slice(0, o)}<span class="relative inline-block">{word[o]}<Image src={goat} alt="" data-goat widths={[120, 240]} sizes="6rem" class="absolute top-[47%] left-[49%] h-[0.33em] w-auto max-w-none -translate-1/2" /></span>{word.slice(o + 1)}</Fragment>
+      )}</span></span>
     </p>
-    <p class="py-6 text-neutral-300">© {new Date().getFullYear()} {name}</p>
+    <p class="py-5 text-neutral-300">© {new Date().getFullYear()} {name}</p>
   </Container>
 </footer>

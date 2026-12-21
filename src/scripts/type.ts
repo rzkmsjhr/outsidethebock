@@ -32,9 +32,8 @@ function fit(line: HTMLElement) {
   const room = column / size;
   const cut = CONDENSED + ((room - condensed) / (wide - condensed)) * (WIDE - CONDENSED);
   line.style.setProperty('--cut', `${Math.min(WIDE, Math.max(CONDENSED, cut)).toFixed(2)}%`);
-  // Out of range: the size gives way.
+  // Too long even when condensed: the size gives way. A short line just ends earlier.
   if (cut < CONDENSED) line.style.fontSize = `${column / condensed}px`;
-  if (cut > WIDE) line.style.fontSize = `${Math.min(column / wide, size * 1.7)}px`;
   void line.offsetWidth;
   delete line.dataset.measuring;
 }
@@ -58,6 +57,20 @@ const observer = new IntersectionObserver(
   { rootMargin: '0px 0px -8% 0px' },
 );
 document.querySelectorAll('[data-stretch]').forEach((el) => observer.observe(el));
+
+// The hero headline closes and opens again every 12 seconds while it is on screen.
+const hero = document.querySelector<HTMLElement>('[data-hero]');
+if (hero && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let visible = false;
+  new IntersectionObserver(([entry]) => (visible = !!entry?.isIntersecting), { threshold: 0.5 }).observe(hero);
+  setInterval(() => {
+    if (!visible || document.hidden) return;
+    lines.forEach((line, i) => {
+      delete line.dataset.out;
+      setTimeout(() => (line.dataset.out = ''), 500 + i * 110);
+    });
+  }, 12_000);
+}
 
 let width = innerWidth;
 addEventListener('resize', () => {

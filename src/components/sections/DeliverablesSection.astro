@@ -17,16 +17,16 @@ const { heading, items = [], image, alt = '' } = Astro.props;
 
 {items.length > 0 && (
   <Section id="deliverables">
-    <div class="grid gap-14 lg:grid-cols-12">
+    <div class="grid gap-10 lg:grid-cols-12">
       <div class="lg:col-span-5">
         {heading && <Heading size="xl"><BreakoutText text={heading} /></Heading>}
-        {image && <GreenBox src={image} alt={alt} ratio="5 / 4" sizes="(min-width: 1024px) 36vw, 92vw" class="mt-12 lg:sticky lg:top-28" />}
+        {image && <GreenBox src={image} alt={alt} ratio="5 / 4" sizes="(min-width: 1024px) 36vw, 92vw" class="mt-8 lg:sticky lg:top-24" />}
       </div>
       <dl class="lg:col-span-6 lg:col-start-7">
         {items.map((item) => (
-          <div class="border-t-2 border-neutral-900 py-7">
-            <dt class="type-display text-[clamp(2.25rem,4vw,3.75rem)]">{item.title}</dt>
-            {item.text && <Text as="dd" size="lead" tone="muted" class="mt-3 max-w-lg text-pretty">{item.text}</Text>}
+          <div class="border-t-2 border-neutral-900 py-5">
+            <dt class="type-display text-[clamp(1.75rem,2.8vw,2.5rem)]">{item.title}</dt>
+            {item.text && <Text as="dd" size="lead" tone="muted" class="mt-2 max-w-lg text-pretty">{item.text}</Text>}
           </div>
         ))}
       </dl>

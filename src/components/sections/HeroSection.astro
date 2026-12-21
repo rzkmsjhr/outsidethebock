@@ -5,6 +5,7 @@ import Text from '../atoms/Text.astro';
 import Crosses from '../atoms/Crosses.astro';
 import Media from '../atoms/Media.astro';
 import { emWidth } from '../../lib/type-metrics';
+import { plainText, splitBreakout } from '../../lib/breakout';
 
 interface Props {
   lines?: string[];
@@ -21,42 +22,40 @@ const shots = frames.filter((f) => f.image);
 ---
 
 {/* The photo hangs over the edge of this section on purpose, so it needs a higher layer than the next one. */}
-<section class="relative z-10 bg-neutral-100 pt-4 [--line:min(14.4vw,30svh,17.5rem)] lg:pt-6">
-  <Container>
-    <h1 class="type-display text-[length:var(--line)] leading-[0.8]">
-      {lines.map((line, i) => {
-        const last = i === lines.length - 1 && shots.length > 0;
-        return (
-          <span class:list={['block', last && 'lg:w-[63%]']}>
-            <span data-fit data-stretch data-condensed={emWidth(line, 'condensed').toFixed(3)} data-wide={emWidth(line, 'wide').toFixed(3)}>{line}</span>{' '}
-          </span>
-        );
-      })}
+<section data-hero class="relative z-10 bg-neutral-100 [--line:min(13.4vw,17svh,8rem)] lg:[--line:min(8.8vw,17svh,8rem)]">
+  <Container class="pt-12 lg:pt-[clamp(3.5rem,11svh,6.5rem)]">
+    <h1 class="type-display text-[length:var(--line)] lg:w-[7.5em]">
+      {lines.map((line) => (
+        <span class="block">
+          <span data-fit data-stretch data-condensed={emWidth(plainText(line), 'condensed').toFixed(3)} data-wide={emWidth(plainText(line), 'wide').toFixed(3)}>{splitBreakout(line).map((part) => (part.wide ? <span data-mark>{part.text}</span> : part.text))}</span>{' '}
+        </span>
+      ))}
     </h1>
 
-    <div class="mt-8 grid gap-12 pb-16 lg:mt-10 lg:grid-cols-12 lg:pb-14">
-      <div class="lg:col-span-6 xl:col-span-5">
-        {intro && <Text size="lead" tone="default" class="text-pretty">{intro}</Text>}
-        <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+    <div class="mt-8 grid gap-10 lg:mt-10 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-5 lg:pb-16" data-hero-text>
+        {intro && <Text size="lead" tone="default" class="max-w-md text-pretty">{intro}</Text>}
+        <div class="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3">
           {ctaText && <Button href={ctaLink}>{ctaText}</Button>}
           {secondaryText && <Button href={secondaryLink} variant="link">{secondaryText}</Button>}
         </div>
       </div>
 
       {shots.length > 0 && (
-        <div class="relative -mb-32 lg:col-span-4 lg:col-start-9 lg:-mt-[calc(var(--line)*0.8+1rem)] lg:-mb-56">
-          <div class="relative pr-12 pt-12 lg:pr-14 lg:pt-10">
-            <div class="absolute top-0 right-0 bottom-20 left-14 bg-brand-500"><Crosses class="inset-3" /></div>
-            <div class="relative aspect-[4/5] overflow-hidden">
+        <div class="relative -mb-8 pt-8 pr-8 lg:col-span-5 lg:col-start-8 lg:-mt-[calc(var(--line)*0.86)] lg:-mb-10">
+          <div class="absolute top-0 right-0 bottom-14 left-8 bg-brand-500"><Crosses class="inset-2.5" /></div>
+          <div class="relative aspect-[3/2]">
+            <div data-hero-photo class="pointer-events-none absolute inset-0 overflow-hidden will-change-transform">
               {shots.map((shot, i) => {
                 const last = i === shots.length - 1;
                 return (
                   <Media
                     src={shot.image}
                     alt={last ? shot.alt : ''}
-                    sizes="(min-width: 1024px) 30vw, 88vw"
+                    sizes="(min-width: 1024px) 34vw, 88vw"
                     eager
                     priority={last}
+                    data-frame
                     class="absolute inset-0 size-full object-cover"
                     {...(shots.length > 1 ? { 'data-cut': '', style: `--i: ${i}` } : {})}
                   />
@@ -69,3 +68,8 @@ const shots = frames.filter((f) => f.image);
     </div>
   </Container>
 </section>
+
+<script>
+  import { startHero } from '../../scripts/hero';
+  document.querySelectorAll<HTMLElement>('[data-hero]').forEach(startHero);
+</script>

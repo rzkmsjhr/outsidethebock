@@ -11,7 +11,7 @@ interface Item {
   points?: string[];
   image?: string | null;
   alt?: string;
-  tone?: 'white' | 'ink' | 'grey';
+  tone?: 'white' | 'ink' | 'grey' | 'blue';
 }
 interface Props {
   heading?: string;
@@ -23,6 +23,7 @@ const { heading, intro, items = [] } = Astro.props;
 const tones = {
   white: 'bg-neutral-100 text-neutral-900',
   ink: 'bg-neutral-900 text-white',
+  blue: 'bg-navy-900 text-white',
   grey: 'bg-neutral-300 text-neutral-900',
 };
 const tilts = ['-1.1deg', '0.9deg', '-0.6deg', '0deg'];
@@ -30,36 +31,38 @@ const tilts = ['-1.1deg', '0.9deg', '-0.6deg', '0deg'];
 
 {items.length > 0 && (
   <Section id="services" tone="white">
-    <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+    <div data-stack-root style={`--n: ${items.length}`}>
+    <div data-stack-head class="grid gap-4 lg:grid-cols-12 lg:items-center">
       {heading && <Heading size="2xl" class="lg:col-span-8"><BreakoutText text={heading} /></Heading>}
       {intro && <Text size="lead" tone="default" class="text-pretty lg:col-span-4">{intro}</Text>}
     </div>
 
-    <ul class="mt-14 space-y-6 lg:mt-20 lg:space-y-[18vh]">
+    <ul data-stack-list class="space-y-5 lg:space-y-16">
       {items.map((item, i) => (
         <li
           data-stack
           style={`--i: ${i}; --tilt: ${tilts[i % tilts.length]}`}
-          class:list={['grid lg:min-h-[32rem] lg:grid-cols-12', tones[item.tone ?? 'white']]}
+          class:list={['grid lg:min-h-[26rem] lg:grid-cols-12', tones[item.tone ?? 'white']]}
         >
-          <div class="flex flex-col justify-between gap-10 p-6 sm:p-10 lg:col-span-8 lg:p-12">
+          <div class="flex flex-col justify-between gap-8 p-6 sm:p-8 lg:col-span-8 lg:p-9">
             <Heading as="h3" size="lg" tone="inherit" class="text-balance">{item.title}</Heading>
-            <div class="grid gap-8 sm:grid-cols-2 sm:items-end">
+            <div class="grid gap-6 sm:grid-cols-2 sm:items-end">
               {item.summary && <Text size="lead" tone="inherit" class="text-pretty">{item.summary}</Text>}
               {item.points && item.points.length > 0 && (
-                <ul class="text-lg">
-                  {item.points.map((point) => <li class="border-t border-current/25 py-2.5">{point}</li>)}
+                <ul>
+                  {item.points.map((point) => <li class="border-t border-current/25 py-2">{point}</li>)}
                 </ul>
               )}
             </div>
           </div>
           {item.image && (
-            <div class="relative min-h-72 overflow-hidden lg:col-span-4">
+            <div class="relative min-h-56 overflow-hidden lg:col-span-4">
               <Media src={item.image} alt={item.alt ?? ''} sizes="(min-width: 1024px) 33vw, 92vw" class="absolute inset-0 size-full object-cover object-[50%_30%]" />
             </div>
           )}
         </li>
       ))}
     </ul>
+    </div>
   </Section>
 )}

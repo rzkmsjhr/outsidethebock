@@ -6,8 +6,9 @@ import Heading from '../../components/atoms/Heading.astro';
 import Text from '../../components/atoms/Text.astro';
 import Button from '../../components/atoms/Button.astro';
 import BreakoutText from '../../components/atoms/BreakoutText.astro';
-import Media from '../../components/atoms/Media.astro';
+import Arrow from '../../components/atoms/Arrow.astro';
 import GreenBox from '../../components/molecules/GreenBox.astro';
+import PhotoSlider from '../../components/molecules/PhotoSlider.astro';
 import VideoFacade from '../../components/molecules/VideoFacade.astro';
 import { getCases } from '../../lib/keystatic';
 import { paragraphs } from '../../lib/breakout';
@@ -25,25 +26,34 @@ if (!found) return Astro.redirect('/404');
 
 const { entry } = found;
 const next = cases.length > 1 ? cases[(index + 1) % cases.length] : undefined;
-const portraits = entry.videos.filter((video) => video.portrait);
-const landscapes = entry.videos.filter((video) => !video.portrait);
-const video = (v: (typeof entry.videos)[number]) => ({ ...v, vimeoId: v.vimeoId ?? '' });
+// Wide videos first, then the vertical ones, all in one row. Each gets a share of the row
+// by its shape, so they end up equally tall.
+const share = (v: { portrait: boolean }) => (v.portrait ? 9 / 16 : 16 / 9);
+const videos = [...entry.videos].sort((a, b) => Number(a.portrait) - Number(b.portrait)).map((v) => ({ ...v, vimeoId: v.vimeoId ?? '' }));
+const total = videos.reduce((sum, v) => sum + share(v), 0);
+const onlyPortraits = videos.every((v) => v.portrait);
+const gallery = entry.gallery.length > 0;
 ---
 
 <Layout title={`${entry.name} | Outside The Bock`} description={entry.summary} breadcrumbs={[{ name: entry.name, url: Astro.url.href }]}>
-  <section class="pt-8 pb-20 lg:pt-12 lg:pb-32">
+  <section class="pt-6 pb-14 lg:pt-8 lg:pb-16">
     <Container>
-      <p class="text-xl font-bold">{entry.name}, {entry.industry.toLowerCase()}</p>
-      <Heading as="h1" size="2xl" class="mt-3"><BreakoutText text={entry.headline} /></Heading>
-      <div class="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-12">
-        <GreenBox src={entry.cover} alt={entry.coverAlt} ratio="1 / 1" sizes="(min-width: 1024px) 56vw, 92vw" priority class="lg:col-span-7" />
-        <div class="flex flex-col justify-between gap-12 lg:col-span-4 lg:col-start-9">
+      <p class="text-lg font-bold">{entry.name}, {entry.industry.toLowerCase()}</p>
+      <Heading as="h1" size="2xl" class="mt-2"><BreakoutText text={entry.headline} /></Heading>
+      <div class="mt-8 grid gap-10 lg:grid-cols-12 lg:items-center">
+        <GreenBox src={entry.cover} alt={entry.coverAlt} ratio="5 / 4" sizes="(min-width: 1024px) 42vw, 92vw" priority class="lg:col-span-6" />
+        <div class="space-y-7 lg:col-span-5 lg:col-start-8">
           <Text size="lead" tone="default" class="text-pretty">{entry.summary}</Text>
           {entry.resultValue && (
             <div>
-              <p class="type-display text-[clamp(4rem,8vw,8rem)]">{entry.resultValue}</p>
-              <Text tone="muted" class="mt-3 max-w-sm text-pretty">{entry.resultLabel}</Text>
+              <p class="type-display text-[clamp(3rem,5.4vw,5rem)]">{entry.resultValue}</p>
+              <Text tone="muted" class="mt-2 max-w-sm text-pretty">{entry.resultLabel}</Text>
             </div>
+          )}
+          {entry.services.length > 0 && (
+            <ul class="font-bold">
+              {entry.services.map((service) => <li class="border-t-2 border-neutral-900 py-2">{service}</li>)}
+            </ul>
           )}
         </div>
       </div>
@@ -51,51 +61,49 @@ const video = (v: (typeof entry.videos)[number]) => ({ ...v, vimeoId: v.vimeoId 
   </section>
 
   <Section tone="white">
-    <div class="grid gap-12 lg:grid-cols-12">
-      <div class="space-y-6 lg:col-span-7">
-        <Heading size="lg" class="mb-8"><BreakoutText text="What we [did]" /></Heading>
-        {paragraphs(entry.body).map((p, i) => <Text size={i === 0 ? 'lead' : 'body'} tone={i === 0 ? 'default' : 'muted'} class="max-w-2xl text-pretty">{p}</Text>)}
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+      <div class={gallery ? 'lg:col-span-5' : 'lg:col-span-8'}>
+        <Heading size="lg"><BreakoutText text="What we [did]" /></Heading>
+        <div class="mt-6 max-w-xl space-y-4">
+          {paragraphs(entry.body).map((p, i) => <Text size={i === 0 ? 'lead' : 'body'} tone={i === 0 ? 'default' : 'muted'} class="text-pretty">{p}</Text>)}
+        </div>
       </div>
-      {entry.services.length > 0 && (
-        <ul class="self-end text-xl font-bold lg:col-span-4 lg:col-start-9">
-          {entry.services.map((service) => <li class="border-t-2 border-neutral-900 py-3">{service}</li>)}
-        </ul>
-      )}
+      {gallery && <PhotoSlider photos={entry.gallery} label={`Photos for ${entry.name}`} sizes="(min-width: 1024px) 54vw, 92vw" class="min-w-0 lg:col-span-7" />}
     </div>
   </Section>
 
-  {entry.videos.length > 0 && (
+  {videos.length > 0 && (
     <Section tone="inverse">
-      <Heading size="lg" tone="inverse"><BreakoutText text="Press [play]" /></Heading>
-      <div class="mt-10 space-y-14 lg:mt-14">
-        {landscapes.map((v, i) => <div class:list={['lg:w-3/4', i % 2 === 1 && 'lg:ml-auto']}><VideoFacade {...video(v)} /></div>)}
-        {portraits.length > 0 && (
-          <div class="grid gap-10 sm:grid-cols-2 lg:flex lg:gap-16">{portraits.map((v) => <VideoFacade {...video(v)} />)}</div>
-        )}
-      </div>
-    </Section>
-  )}
-
-  {entry.gallery.length > 0 && (
-    <Section>
-      <Heading size="lg" class="sr-only">Photos</Heading>
-      <div class:list={['grid items-start gap-6 lg:gap-10', entry.gallery.length > 1 && 'sm:grid-cols-2']}>
-        {entry.gallery.map((photo, i) => (
-          <Media src={photo.image} alt={photo.alt} sizes={entry.gallery.length > 1 ? '(min-width: 640px) 46vw, 92vw' : '(min-width: 1024px) 50vw, 92vw'} class:list={['h-auto w-full', entry.gallery.length === 1 && 'lg:w-1/2', i % 2 === 1 && 'sm:mt-24']} />
-        ))}
+      <div class:list={['grid gap-8', onlyPortraits && 'lg:grid-cols-12 lg:items-end']}>
+        <Heading size="lg" tone="inverse" class={onlyPortraits ? 'lg:col-span-5 lg:self-start' : undefined}><BreakoutText text="Press [play]" /></Heading>
+        <div
+          class:list={['flex gap-4 sm:gap-6', onlyPortraits ? 'lg:col-span-7' : 'flex-col sm:flex-row']}
+          style={`max-width: calc(${total.toFixed(4)} * 32rem + ${(videos.length - 1) * 1.5}rem)`}
+        >
+          {videos.map((v) => (
+            <div class:list={['min-w-0', onlyPortraits ? 'flex-[var(--share)_1_0%]' : 'sm:flex-[var(--share)_1_0%]', v.portrait && !onlyPortraits && 'max-sm:max-w-64']} style={`--share: ${share(v).toFixed(4)}`}>
+              <VideoFacade {...v} />
+            </div>
+          ))}
+        </div>
       </div>
     </Section>
   )}
 
   <Section tone="green" spacing="md">
-    <div class="flex flex-wrap items-end justify-between gap-10">
+    <div class="flex flex-wrap items-end justify-between gap-8">
       {next && (
-        <a href={`/work/${next.slug}/`} class="group block">
-          <span class="text-xl font-bold">Next client</span>
-          <span class="type-display mt-2 block text-[clamp(3rem,8.5vw,8.25rem)] decoration-[0.06em] underline-offset-[0.12em] group-hover:underline">{next.entry.shortName || next.entry.name}</span>
+        <a href={`/work/${next.slug}/`} class="group block max-w-full">
+          <span class="text-lg font-bold">Next client</span>
+          <span class="mt-2 flex items-center gap-4 sm:gap-6">
+            <span class="type-display text-[clamp(2.5rem,5.4vw,5rem)] decoration-[0.06em] underline-offset-[0.12em] group-hover:underline">{next.entry.shortName || next.entry.name}</span>
+            <span class="grid size-14 shrink-0 place-items-center bg-neutral-900 text-white transition-colors group-hover:bg-white group-hover:text-neutral-900 lg:size-18">
+              <Arrow class="size-6 transition-transform duration-300 ease-out-hard group-hover:translate-x-1.5 lg:size-8" />
+            </span>
+          </span>
         </a>
       )}
-      <Button href="/contact/" surface="green">Plan a shoot</Button>
+      <Button href="/contact/" variant="secondary">Plan a shoot</Button>
     </div>
   </Section>
 </Layout>

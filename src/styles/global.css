@@ -42,6 +42,12 @@
   --color-brand-900: #075023;
   --color-brand-950: #002d12;
 
+  /* Navy: the blue of the client's old site. An accent next to the near-black: the proof
+     section and one service card. */
+  --color-navy-500: #082c7c;
+  --color-navy-700: #29436a;
+  --color-navy-900: #011735;
+
   /* Status colors */
   --color-success-50: oklch(97.9% 0.021 166.113);
   --color-success-100: oklch(95% 0.052 163.051);
@@ -96,7 +102,7 @@
 
   body {
     @apply font-sans antialiased text-neutral-900 bg-neutral-100 selection:bg-brand-500 selection:text-neutral-900;
-    font-size: 1.0625rem;
+    font-size: 1rem;
     line-height: 1.5;
     overflow-x: clip;
   }
@@ -118,7 +124,7 @@
   }
 
   [id] {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 4rem;
   }
 }
 
@@ -181,22 +187,98 @@
     transition: none !important;
   }
 
+  /*
+   * A marked word: green runs in behind it from the left. In the hero it follows the
+   * stretch, in the client list it follows the active row.
+   */
+  [data-mark] {
+    margin-inline: -0.09em;
+    padding-inline: 0.09em;
+    background: linear-gradient(var(--color-brand-500), var(--color-brand-500)) no-repeat 0 28% / 100% 78%;
+    transition: background-size 0.45s var(--ease-out-hard);
+  }
+  [data-stretch][data-out] [data-mark] {
+    transition-delay: 0.55s;
+  }
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    [data-stretch]:not([data-out]) [data-mark] {
+      background-size: 0% 78%;
+    }
+  }
+  @media (min-width: 64rem) {
+    [data-case]:not([data-active]) [data-mark] {
+      background-size: 0% 78%;
+    }
+  }
+  @media (width < 64rem) {
+    [data-case]:not(:active) [data-mark] {
+      background-size: 0% 78%;
+    }
+  }
+
+  /* The marked hero word fades between ink and blue without end. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-hero] [data-mark] {
+      animation: ink-to-blue 4s ease-in-out infinite alternate;
+    }
+  }
+
+  /* The goat in the O of the footer logo waits until the O is wide enough for it. */
+  [data-goat] {
+    transition: opacity 0.3s 0.6s;
+  }
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    [data-stretch]:not([data-out]) [data-goat] {
+      opacity: 0;
+    }
+  }
+
   /* Hero photos: hard cuts, once. The last frame stays on top. */
   [data-cut] {
     opacity: 0;
     animation: cut 1ms linear calc(350ms + var(--i) * 480ms) forwards;
   }
 
-  /* Service cards pile up on screens tall enough to hold a whole card. */
-  @media (min-width: 64rem) and (min-height: 43rem) {
+  /*
+   * Service cards pile up under their heading, on screens tall enough to hold both.
+   * The heading has to let go together with the last card. A sticky box stays inside its
+   * parent including its margin, so the heading carries the height of the pile as a margin
+   * and the list takes the same amount back.
+   */
+  [data-stack-list] {
+    margin-top: 2rem;
+  }
+  @media (min-width: 64rem) and (min-height: 41rem) {
+    [data-stack-root] {
+      --bar: 4.5rem;
+      --head: clamp(6.5rem, 17svh, 8.5rem);
+      --step: 0.9rem;
+      --card: min(26rem, 100svh - var(--bar) - var(--head) - var(--step) * (var(--n) - 1) - 1.25rem);
+      --pile: calc(var(--card) + var(--step) * (var(--n) - 1));
+    }
+    [data-stack-head] {
+      position: sticky;
+      top: var(--bar);
+      height: var(--head);
+      margin-bottom: var(--pile);
+    }
+    [data-stack-list] {
+      margin-top: calc(var(--pile) * -1);
+    }
     [data-stack] {
       position: sticky;
-      top: calc(6rem + var(--i) * 1.1rem);
+      top: calc(var(--bar) + var(--head) + var(--i) * var(--step));
+      min-height: var(--card);
       rotate: var(--tilt, 0deg);
     }
   }
 }
 
+@keyframes ink-to-blue {
+  to {
+    color: var(--color-navy-500);
+  }
+}
 @keyframes cut {
   to {
     opacity: 1;

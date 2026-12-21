@@ -40,7 +40,7 @@ function itemToBullet(item: Value): string | undefined {
 export function sectionToMarkdown(section: { discriminant: string; value: Value }): string {
   const v = section.value ?? {};
   const lines: string[] = [];
-  const heroLines = Array.isArray(v.lines) ? (v.lines as string[]).join(' ') : '';
+  const heroLines = Array.isArray(v.lines) ? plainText((v.lines as string[]).join(' ')) : '';
   const heading = HEADING_KEYS.map((k) => str(v[k])).find(Boolean) || heroLines;
   if (heading) lines.push(`## ${oneLine(heading)}`, '');
   for (const key of TEXT_KEYS) {

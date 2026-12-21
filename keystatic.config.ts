@@ -103,7 +103,7 @@ export default config({
               schema: fields.object({
                 lines: fields.array(fields.text({ label: 'Line' }), {
                   label: 'Headline lines',
-                  description: 'Two to four short lines. Each one is stretched to fill the width.',
+                  description: 'Two to four short lines, stretched to one width. Put [brackets] around the one word that gets a green marker.',
                   itemLabel: (props) => props.value || 'Line',
                 }),
                 intro: fields.text({ label: 'Intro', multiline: true }),
@@ -113,7 +113,7 @@ export default config({
                 secondaryLink: fields.text({ label: 'Second link' }),
                 frames: fields.array(fields.object({ image: image('Photo', 'pages'), alt: alt() }), {
                   label: 'Photos',
-                  description: 'The hero cuts through these once and stops on the last one.',
+                  description: 'Landscape photos (3:2). The hero cuts through these once and stops on the last one. On a computer they follow the mouse.',
                   itemLabel: (props) => props.fields.alt.value || 'Photo',
                 }),
               }),
@@ -208,6 +208,7 @@ export default config({
                       options: [
                         { label: 'White', value: 'white' },
                         { label: 'Ink', value: 'ink' },
+                        { label: 'Blue', value: 'blue' },
                         { label: 'Grey', value: 'grey' },
                       ],
                       defaultValue: 'white',

@@ -17,12 +17,12 @@ const current = (href: string) => (href === path ? 'page' : undefined);
 
 <header class="sticky top-0 z-40 bg-neutral-100">
   <Container>
-    <div class="flex h-18 items-center justify-between gap-3 sm:gap-6 lg:h-20">
+    <div class="flex h-16 items-center justify-between gap-3 sm:gap-6 lg:h-18">
       <Wordmark />
 
       <nav aria-label="Main" class="hidden lg:block">
         {/* One sentence of links, separated by commas. */}
-        <ul class="flex text-lg font-bold whitespace-nowrap">
+        <ul class="flex text-base font-bold whitespace-nowrap">
           {links.map((link, i) => (
             <li class="mr-2 flex items-center">
               <a
@@ -45,7 +45,7 @@ const current = (href: string) => (href === path ? 'page' : undefined);
 
 <dialog data-menu aria-label="Menu" class="m-0 h-dvh max-h-none w-full max-w-none bg-neutral-900 text-white">
   <div class="flex min-h-full flex-col px-4 pb-8 sm:px-8">
-    <div class="flex h-18 shrink-0 items-center justify-between">
+    <div class="flex h-16 shrink-0 items-center justify-between">
       <Wordmark tone="inverse" />
       <button type="button" data-menu-close autofocus class={cn(buttonVariants({ variant: 'inverse', size: 'sm' }))}>Close</button>
     </div>
@@ -53,7 +53,7 @@ const current = (href: string) => (href === path ? 'page' : undefined);
       <ul>
         {links.map((link) => (
           <li>
-            <a href={link.href} aria-current={current(link.href)} class="type-display block py-2 text-[clamp(3.5rem,19vw,7rem)] active:text-brand-500 aria-[current=page]:text-brand-500">{link.label}</a>
+            <a href={link.href} aria-current={current(link.href)} class="type-display block py-2 text-[clamp(3rem,15vw,5.5rem)] active:text-brand-500 aria-[current=page]:text-brand-500">{link.label}</a>
           </li>
         ))}
       </ul>

@@ -1,8 +1,12 @@
 ---
 /**
- * Atom: the text logo. "Bock" starts inside a green box and walks out of it.
- * A proposal: the client's goat logo stays available until this is approved.
+ * Atom: the text logo. "Bock" starts inside a green box and walks out of it, and the
+ * client's goat (from their own logo) looks out of the O.
+ * A proposal until the client approves it.
  */
+import { Image } from 'astro:assets';
+import goat from '../../assets/brand/goat.png';
+
 interface Props {
   tone?: 'default' | 'inverse';
   href?: string;
@@ -19,8 +23,12 @@ const { tone = 'default', href = '/' } = Astro.props;
   ]}
 >
   <span aria-hidden="true" class="block text-right tracking-normal" style="font-stretch: 82%">Outside<br />the</span>
-  <span aria-hidden="true" class="relative block text-[2em] leading-none" style="font-stretch: 130%">
+  <span aria-hidden="true" class="relative flex items-center text-[2.35em] leading-none" style="font-stretch: 130%">
     <span class="absolute -inset-y-1 -left-1.5 w-[1.3em] bg-brand-500"></span>
-    <span class="relative"><span class="text-neutral-900">B</span>ock</span>
+    <span class="relative text-neutral-900">B</span>
+    <span class:list={['relative -top-[0.06em] mx-[0.05em] block h-[0.79em] w-[0.92em] overflow-hidden rounded-[50%] bg-neutral-900', tone === 'inverse' && 'ring-2 ring-white ring-inset']}>
+      <Image src={goat} alt="" width={132} loading="eager" class="absolute top-[12%] left-[14%] w-[76%] max-w-none" />
+    </span>
+    <span class="relative">ck</span>
   </span>
 </a>

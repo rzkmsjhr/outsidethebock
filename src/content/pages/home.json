@@ -6,17 +6,18 @@
     {
       "discriminant": "hero",
       "value": {
-        "lines": ["Content", "people actually", "watch"],
+        "lines": ["Content", "people [actually]", "watch"],
         "intro": "Reels, aftermovies, shoots and trade-fair coverage. For 10 clients we also run all their social media, every month.",
         "ctaText": "Plan a shoot",
         "ctaLink": "#contact",
         "secondaryText": "See the numbers",
         "secondaryLink": "#proof",
         "frames": [
-          { "image": "/src/assets/pages/home/classic-car.jpg", "alt": "Man in light blue boxers sitting in the door of a classic car" },
-          { "image": "/src/assets/pages/home/studio-portrait.jpg", "alt": "Pop duo Lois Lane in black against a black background" },
-          { "image": "/src/assets/pages/home/pitchside-interview.jpg", "alt": "Interview with a man in an Ajax shirt and a bright yellow jacket" },
-          { "image": "/src/assets/pages/home/bike-overhead.jpg", "alt": "Man lifting a yellow racing bike above his head outside Peerenboom Fietsen" }
+          { "image": "/src/assets/pages/home/hero-car.jpg", "alt": "Three men in an open classic car on an Amsterdam street during an underwear shoot" },
+          { "image": "/src/assets/pages/home/hero-talk.jpg", "alt": "Two men in conversation in front of a wall of football portraits" },
+          { "image": "/src/assets/pages/home/hero-duo.jpg", "alt": "Black and white portrait of the two singers of Lois Lane" },
+          { "image": "/src/assets/pages/home/hero-motorbike.jpg", "alt": "Man and woman in No Limit clothing on a black motorbike" },
+          { "image": "/src/assets/pages/home/hero-bike.jpg", "alt": "Man lifting a yellow racing bike above his head outside Peerenboom Fietsen" }
         ]
       }
     },
@@ -82,7 +83,7 @@
             "points": ["Strategy and planning", "Making and posting", "Community management", "Analytics"],
             "image": "/src/assets/pages/home/shop-planning.jpg",
             "alt": "Two men talking through a plan at the counter of a bike workshop",
-            "tone": "ink"
+            "tone": "blue"
           },
           {
             "title": "Reels and aftermovies",

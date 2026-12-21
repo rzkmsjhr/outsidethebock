@@ -5,7 +5,7 @@
  * Variants:
  *  - primary    ink fill, for grey, white and green backgrounds (the default)
  *  - secondary  ink outline
- *  - inverse    white fill, for ink backgrounds
+ *  - inverse    white fill, for dark backgrounds
  *  - link       underlined text, no box
  *
  * `buttonVariants` is exported so a real <button> can use the same look.
@@ -29,8 +29,8 @@ export const buttonVariants = cva('min-h-11 items-center justify-center font-bol
     block: { true: 'flex w-full text-center', false: 'inline-flex' },
   },
   compoundVariants: [
-    { variant: boxed, size: 'sm', class: 'px-5 py-2 text-base' },
-    { variant: boxed, size: 'md', class: 'px-7 py-4 text-lg leading-tight' },
+    { variant: boxed, size: 'sm', class: 'px-4 py-2 text-base' },
+    { variant: boxed, size: 'md', class: 'px-6 py-3 text-base leading-tight' },
     { variant: 'primary', surface: 'green', class: 'hover:bg-white active:bg-neutral-100' },
   ],
   defaultVariants: { variant: 'primary', surface: 'default', size: 'md', block: false },

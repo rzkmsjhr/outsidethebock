@@ -41,7 +41,7 @@ const size = (i: number) =>
 ---
 
 {tiles.length > 0 && (
-  <section id="feed" class={cn(sectionVariants({ tone: 'inverse' }), 'overflow-x-clip pt-4 lg:pt-8')} data-feed>
+  <section id="feed" class={cn(sectionVariants({ tone: 'inverse' }), 'overflow-x-clip pb-24 lg:pb-40')} data-feed>
     <Container>
       <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
         {heading && <Heading tone="inverse" class="lg:col-span-8"><BreakoutText text={heading} /></Heading>}
@@ -52,14 +52,14 @@ const size = (i: number) =>
       </div>
     </Container>
 
-    <ul data-feed-track class="mt-12 flex items-start overflow-x-auto [--tile:clamp(19rem,33vw,31rem)] lg:mt-16">
+    <ul data-feed-track class="mt-8 flex items-start overflow-x-auto [--tile:clamp(17rem,27vw,25rem)] lg:mt-10">
       {tiles.map((item, i) => {
         const Tag = item.link ? 'a' : 'div';
         return (
           <li data-feed-tile class:list={['shrink-0 pr-4 lg:pr-7', size(i).class]}>
             <Tag
               {...(item.link ? { href: item.link, rel: 'noopener', 'aria-label': `${item.alt}. ${action(item)}`, draggable: 'false' } : {})}
-              class="group relative block overflow-hidden bg-neutral-700"
+              class="group relative block overflow-hidden bg-neutral-800"
               style={`height: calc(var(--tile) * ${size(i).scale}); aspect-ratio: ${item.ratio.toFixed(3)}`}
             >
               <Media src={item.image} alt={item.link ? '' : item.alt} sizes="(min-width: 1024px) 26vw, 15rem" widths={[300, 480, 720, 1080]} class="absolute inset-0 size-full object-cover select-none" />

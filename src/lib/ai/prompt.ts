@@ -46,7 +46,7 @@ SHARED FIELD RULES:
 SECTION TYPES AND SCHEMAS:
 1. hero (only as the first section):
    {
-     "lines": string[], // 2 to 4 short headline lines, each stretched to the full width. No brackets here.
+     "lines": string[], // 2 to 4 short headline lines, stretched to one width. At most one word in [brackets]: it gets a green marker.
      "intro": string,
      "ctaText": string,
      "ctaLink": string,
@@ -75,7 +75,7 @@ SECTION TYPES AND SCHEMAS:
      "heading": string,
      "intro": string,
      "items": [
-       { "title": string, "summary": string, "points": string[], "image": string | null, "alt": string, "tone": "white" | "ink" | "grey" }
+       { "title": string, "summary": string, "points": string[], "image": string | null, "alt": string, "tone": "white" | "ink" | "grey" | "blue" }
      ]
    }
 

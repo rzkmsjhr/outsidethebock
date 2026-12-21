@@ -19,18 +19,18 @@ interface Props {
 const { heading, body, ctaText, ctaLink = '#contact', image, alt = '' } = Astro.props;
 ---
 
-<Section tone="green" class="relative py-16 lg:py-24">
+<Section tone="green" class="relative z-10 py-12 lg:py-16">
   <Crosses class="inset-5 hidden lg:block" />
-  <div class="relative grid gap-12 lg:grid-cols-12 lg:items-end">
+  <div class="relative grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
     {image && (
-      <div class="-mt-28 lg:col-span-4 lg:mt-0 lg:-mb-48">
-        <Media src={image} alt={alt} sizes="(min-width: 1024px) 32vw, 90vw" class="aspect-[4/5] w-full object-cover object-[50%_38%] lg:aspect-[9/15]" />
+      <div class="-mt-20 lg:col-span-4 lg:-mt-26 lg:-mb-16">
+        <Media src={image} alt={alt} sizes="(min-width: 1024px) 32vw, 90vw" class="aspect-[4/5] w-full object-cover object-[50%_38%] lg:aspect-[5/6]" />
       </div>
     )}
-    <div class:list={[image ? 'lg:col-span-8 lg:pl-8' : 'lg:col-span-12']}>
+    <div class:list={[image ? 'lg:col-span-8' : 'lg:col-span-12']}>
       {heading && <Heading size="2xl"><BreakoutText text={heading} /></Heading>}
-      {body && <Text size="lead" tone="default" class="mt-8 max-w-2xl text-pretty">{body}</Text>}
-      {ctaText && <Button href={ctaLink} surface="green" class="mt-10">{ctaText}</Button>}
+      {body && <Text size="lead" tone="default" class="mt-5 max-w-2xl text-pretty">{body}</Text>}
+      {ctaText && <Button href={ctaLink} surface="green" class="mt-7">{ctaText}</Button>}
     </div>
   </div>
 </Section>

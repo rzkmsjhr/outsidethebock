@@ -32,19 +32,19 @@ const needs = [
   { value: 'other', label: 'Something else' },
 ];
 const field =
-  'block w-full scroll-mt-36 border-2 border-neutral-900 bg-white px-4 py-3 text-lg text-neutral-900 aria-invalid:border-dashed focus-visible:outline-offset-2';
+  'block w-full scroll-mt-36 border-2 border-neutral-900 bg-white px-4 py-3 text-base text-neutral-900 aria-invalid:border-dashed focus-visible:outline-offset-2';
 const error = 'mt-2 block font-bold empty:hidden';
 ---
 
-<Section id="contact" tone="green" class="relative py-20 lg:py-28">
+<Section id="contact" tone="green" class="relative py-14 lg:py-20">
   <Crosses class="inset-5 hidden lg:block" />
   <div class="relative">
     {heading && <Heading as={as} size="2xl"><BreakoutText text={heading} /></Heading>}
 
-    <div class="mt-10 grid gap-14 lg:mt-16 lg:grid-cols-12">
+    <div class="mt-6 grid gap-10 lg:mt-10 lg:grid-cols-12">
       <div class="lg:col-span-4">
         {intro && <Text size="lead" tone="default" class="text-pretty">{intro}</Text>}
-        <ul class="mt-8 text-lg font-bold">
+        <ul class="mt-5 text-base font-bold">
           {email && <li><a href={`mailto:${email}`} class="inline-flex min-h-11 items-center underline decoration-2 underline-offset-[6px] hover:decoration-[5px]">{email}</a></li>}
           {phone && <li><a href={`tel:${phone.replace(/[^\d+]/g, '')}`} class="inline-flex min-h-11 items-center underline decoration-2 underline-offset-[6px] hover:decoration-[5px]">{phone}</a></li>}
         </ul>
@@ -53,12 +53,12 @@ const error = 'mt-2 block font-bold empty:hidden';
       {email && (
         <div class="lg:col-span-7 lg:col-start-6">
           {/* method="dialog" sends nothing: without JavaScript the address on the left is the way in. */}
-          <form method="dialog" novalidate data-brief data-email={email} class="space-y-8">
+          <form method="dialog" novalidate data-brief data-email={email} class="space-y-6">
             <fieldset>
-              <legend class="mb-3 text-lg font-bold">What do you need?</legend>
+              <legend class="mb-3 text-base font-bold">What do you need?</legend>
               <div class="grid gap-2 sm:grid-cols-2">
                 {needs.map((need) => (
-                  <label class="flex min-h-14 items-center gap-3 border-2 border-neutral-900 px-4 text-lg font-medium transition-colors hover:bg-white has-checked:bg-neutral-900 has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-4 has-focus-visible:outline-neutral-900">
+                  <label class="flex min-h-12 items-center gap-3 border-2 border-neutral-900 px-4 text-base font-medium transition-colors hover:bg-white has-checked:bg-neutral-900 has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-4 has-focus-visible:outline-neutral-900">
                     <input type="radio" name="need" value={need.label} checked={need.value === defaultNeed} class="size-5 shrink-0 accent-brand-500 outline-none" />
                     {need.label}
                   </label>
@@ -66,20 +66,20 @@ const error = 'mt-2 block font-bold empty:hidden';
               </div>
             </fieldset>
 
-            <div class="grid gap-8 sm:grid-cols-2">
+            <div class="grid gap-6 sm:grid-cols-2">
               <div>
-                <label for="brief-name" class="mb-2 block text-lg font-bold">Your name</label>
+                <label for="brief-name" class="mb-2 block text-base font-bold">Your name</label>
                 <input id="brief-name" name="name" type="text" autocomplete="name" required aria-describedby="brief-name-error" data-error="Fill in your name so we know who to call." class={field} />
                 <span id="brief-name-error" class={error}></span>
               </div>
               <div>
-                <label for="brief-when" class="mb-2 block text-lg font-bold">When do you need it? <span class="font-medium">(optional)</span></label>
+                <label for="brief-when" class="mb-2 block text-base font-bold">When do you need it? <span class="font-medium">(optional)</span></label>
                 <input id="brief-when" name="when" type="text" class={field} />
               </div>
             </div>
 
             <div>
-              <label for="brief-message" class="mb-2 block text-lg font-bold">What should we film?</label>
+              <label for="brief-message" class="mb-2 block text-base font-bold">What should we film?</label>
               <textarea id="brief-message" name="message" rows="5" required aria-describedby="brief-message-error" data-error="Write one or two sentences about what you want filmed." class={field}></textarea>
               <span id="brief-message-error" class={error}></span>
             </div>

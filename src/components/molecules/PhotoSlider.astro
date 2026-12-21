@@ -1,0 +1,97 @@
+---
+/**
+ * Molecule: one photo at a time, with the others as thumbnails below it. A click on the
+ * photo opens it whole in a dialog, where the same slider runs on. With a single photo
+ * the arrows and thumbnails are left out. Behaviour: src/scripts/slider.ts.
+ */
+import Arrow from '../atoms/Arrow.astro';
+import Media from '../atoms/Media.astro';
+import { buttonVariants } from '../atoms/Button.astro';
+import { resolveImage } from '../../lib/media';
+import { cn } from '../../lib/cn';
+
+interface Props {
+  photos: ReadonlyArray<{ image: string | null; alt: string }>;
+  label: string;
+  sizes?: string;
+  class?: string;
+}
+
+const { label, sizes = '92vw', class: className } = Astro.props;
+const photos = Astro.props.photos.filter((photo) => resolveImage(photo.image));
+const many = photos.length > 1;
+const square = cn(buttonVariants({ variant: 'inverse', size: 'sm' }), 'size-12 px-0');
+const track = 'relative flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none]';
+---
+
+{photos.length > 0 && (
+  <div data-gallery class={className}>
+    <div data-slider role="group" aria-label={label}>
+      <div class="relative">
+        <ul data-slider-track class={track}>
+          {photos.map((photo, i) => (
+            <li data-slide class="w-full shrink-0 snap-center">
+              <button type="button" data-zoom={i} class="block w-full cursor-zoom-in focus-visible:-outline-offset-8 focus-visible:outline-white">
+                <Media src={photo.image} alt={photo.alt} sizes={sizes} class="aspect-[4/3] lg:aspect-[3/2] w-full object-cover object-[50%_30%]" />
+                <span class="sr-only">Open the photo large</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        {many && (
+          <div data-slider-controls hidden class="absolute right-0 bottom-0 flex items-center bg-white text-neutral-900">
+            <button type="button" data-slider-prev class={square} aria-label="Previous photo"><Arrow to="left" /></button>
+            <span data-slider-count class="min-w-12 text-center font-bold tabular-nums">1 / {photos.length}</span>
+            <button type="button" data-slider-next class={square} aria-label="Next photo"><Arrow /></button>
+          </div>
+        )}
+      </div>
+
+      {many && (
+        <ul class="mt-3 flex gap-3">
+          {photos.map((photo, i) => (
+            <li class="w-20 sm:w-28">
+              <button
+                type="button"
+                data-slider-thumb
+                aria-label={`Show photo ${i + 1} of ${photos.length}`}
+                aria-current={i === 0 ? 'true' : undefined}
+                class="group relative block w-full"
+              >
+                <Media src={photo.image} alt="" sizes="7rem" widths={[120, 240, 360]} class="aspect-[4/3] w-full object-cover object-[50%_30%]" />
+                <span class="absolute inset-0 border-brand-500 transition-[border-width] duration-150 group-hover:border-4 group-aria-[current=true]:border-[6px]"></span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+
+    <dialog data-lightbox aria-label={label} class="m-0 h-dvh max-h-none w-full max-w-none bg-neutral-900 text-white">
+      <div data-slider class="flex h-full flex-col gap-4 p-4 sm:p-6">
+        <div class="flex justify-end">
+          <button type="button" data-lightbox-close autofocus class={cn(buttonVariants({ variant: 'inverse', size: 'sm' }))}>Close</button>
+        </div>
+        <ul data-slider-track class={cn(track, 'min-h-0 flex-1')}>
+          {photos.map((photo) => (
+            <li data-slide class="flex h-full w-full shrink-0 snap-center items-center justify-center">
+              <Media src={photo.image} alt={photo.alt} sizes="100vw" class="h-auto max-h-full w-auto max-w-full" />
+            </li>
+          ))}
+        </ul>
+        {many && (
+          <div data-slider-controls hidden class="flex items-center justify-center gap-4">
+            <button type="button" data-slider-prev class={square} aria-label="Previous photo"><Arrow to="left" /></button>
+            <span data-slider-count class="min-w-12 text-center font-bold tabular-nums">1 / {photos.length}</span>
+            <button type="button" data-slider-next class={square} aria-label="Next photo"><Arrow /></button>
+          </div>
+        )}
+      </div>
+    </dialog>
+  </div>
+)}
+
+<script>
+  import { startGallery } from '../../scripts/slider';
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach(startGallery);
+</script>

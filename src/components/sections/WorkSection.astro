@@ -17,26 +17,23 @@ const cases = await getCases();
 ---
 
 {cases.length > 0 && (
-  <Section id="work" spacing="none" class="pt-28 pb-20 lg:pt-72 lg:pb-32">
-    <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+  <Section id="work" spacing="none" class="py-14 lg:grid lg:min-h-[calc(100svh-4.5rem)] lg:content-center lg:py-6">
+    <div class="grid gap-4 lg:grid-cols-12 lg:items-end">
       {heading && <Heading size="xl" class="lg:col-span-8"><BreakoutText text={heading} /></Heading>}
       {intro && <Text size="lead" tone="default" class="text-pretty lg:col-span-4">{intro}</Text>}
     </div>
 
-    <div class="mt-14 grid gap-10 lg:mt-8 lg:grid-cols-12" data-worklist>
-      <ul class="space-y-16 lg:col-span-7 lg:space-y-0">
+    {/* On a computer the whole list fits on one screen, so the sizes also follow the window height. */}
+    <div class="mt-8 grid gap-10 lg:mt-[min(2.5rem,4svh)] lg:grid-cols-12" data-worklist>
+      <ul class="space-y-10 lg:col-span-7 lg:space-y-0">
         {cases.map(({ slug, entry }, i) => (
-          <li data-case={i} data-active={i === 0 ? '' : undefined} class="group/case lg:flex lg:min-h-[24svh] lg:items-center">
-            <a href={`/work/${slug}/`} class="block w-full py-2">
-              <Media src={entry.cover} alt="" sizes="92vw" class="mb-5 aspect-[4/3] w-full object-cover object-[50%_30%] lg:hidden" />
-              <Heading
-                as="h3"
-                size="lg"
-                class="transition-colors duration-300 lg:whitespace-nowrap lg:text-neutral-600 lg:group-data-active/case:text-neutral-900 lg:hover:text-neutral-900"
-              >
-                {entry.shortName || entry.name}
+          <li data-case={i} data-active={i === 0 ? '' : undefined}>
+            <a href={`/work/${slug}/`} class="block w-full lg:py-[min(0.7rem,1svh)]">
+              <Media src={entry.cover} alt="" sizes="92vw" class="mb-4 aspect-[4/3] w-full object-cover object-[50%_30%] lg:hidden" />
+              <Heading as="h3" size="lg" class="leading-none lg:text-[length:min(3.5rem,7svh)] lg:whitespace-nowrap">
+                <span data-mark>{entry.shortName || entry.name}</span>
               </Heading>
-              <Text as="span" size="body" tone="muted" class="mt-3 block max-w-lg text-pretty">
+              <Text as="span" size="body" tone="muted" class="mt-1.5 block text-pretty">
                 <strong class="font-bold text-neutral-900">{entry.resultValue}</strong> {entry.resultLabel}
               </Text>
             </a>
@@ -44,21 +41,19 @@ const cases = await getCases();
         ))}
       </ul>
 
-      <div class="hidden lg:col-span-5 lg:block" aria-hidden="true">
-        <div class="sticky top-28 pt-12 pl-14">
-          <div class="absolute top-0 right-12 bottom-14 left-0 bg-brand-500"><Crosses class="inset-3" /></div>
-          <div class="relative aspect-[4/5] max-h-[72svh] w-full overflow-hidden">
-            {cases.map(({ entry }, i) => (
-              <Media
-                src={entry.cover}
-                alt=""
-                sizes="36vw"
-                data-shot={i}
-                data-active={i === 0 ? '' : undefined}
-                class="absolute inset-0 size-full object-cover object-[50%_30%] opacity-0 data-active:opacity-100"
-              />
-            ))}
-          </div>
+      <div class="relative hidden pt-9 pl-9 lg:col-span-5 lg:block" aria-hidden="true">
+        <div class="absolute top-0 right-9 bottom-9 left-0 bg-brand-500"><Crosses class="inset-2" /></div>
+        <div class="relative size-full overflow-hidden">
+          {cases.map(({ entry }, i) => (
+            <Media
+              src={entry.cover}
+              alt=""
+              sizes="36vw"
+              data-shot={i}
+              data-active={i === 0 ? '' : undefined}
+              class="absolute inset-0 size-full object-cover object-[50%_30%] opacity-0 data-active:opacity-100"
+            />
+          ))}
         </div>
       </div>
     </div>
@@ -66,7 +61,8 @@ const cases = await getCases();
 )}
 
 <script>
-  // The client nearest the middle of the screen is the active one. Hover and keyboard focus win.
+  // The client nearest the middle of the screen is the active one. Hover and keyboard focus
+  // win, and while the mouse is on the list, scrolling changes nothing.
   document.querySelectorAll<HTMLElement>('[data-worklist]').forEach((list) => {
     const rows = [...list.querySelectorAll<HTMLElement>('[data-case]')];
     const shots = [...list.querySelectorAll<HTMLElement>('[data-shot]')];
@@ -75,7 +71,7 @@ const cases = await getCases();
       shots.forEach((shot, i) => shot.toggleAttribute('data-active', i === index));
     };
     const observer = new IntersectionObserver(
-      (entries) => entries.forEach((entry) => entry.isIntersecting && activate(rows.indexOf(entry.target as HTMLElement))),
+      (entries) => entries.forEach((entry) => entry.isIntersecting && !list.matches(':hover') && activate(rows.indexOf(entry.target as HTMLElement))),
       { rootMargin: '-50% 0px -50% 0px' },
     );
     rows.forEach((row, i) => {
