@@ -44,7 +44,7 @@ Every push to `master` then goes live by itself.
    | Build command | `npm run build:cloudflare` |
    | Deploy command | `npx wrangler deploy` |
 
-3. Deploy, then check the site on its `workers.dev` address. That address is hidden from search engines.
+3. Deploy, then check the site on its `workers.dev` address. Search engines can index that address too, so turn it off once the real domain works (see below).
 
 The Node version comes from `.nvmrc`. No variables are required. Optional ones go under **Settings > Build > Build variables and secrets**, because the site reads them while building: `PUBLIC_GA_ID`, `PUBLIC_COOKIEYES_ID`, `PUBLIC_GSC_VERIFICATION`, and `SITE_URL` if the address is not `https://www.outsidethebock.nl`.
 
@@ -65,6 +65,7 @@ Do this only when the new site may replace the current one.
 2. Change the nameservers at the domain's registrar to the two Cloudflare gives you.
 3. In the Worker, under **Settings > Domains & Routes**, add `www.outsidethebock.nl` as a custom domain. An existing DNS record for `www` has to be removed first.
 4. Send `outsidethebock.nl` to `https://www.outsidethebock.nl` with a redirect rule in the domain's settings.
+5. When the real domain works, turn off the `workers.dev` address: set `"workers_dev": false` in `wrangler.jsonc` and deploy. Otherwise Google can find the same site at two addresses.
 
 ## Limits
 

@@ -1,8 +1,7 @@
 /**
  * Build step: writes Cloudflare's `_headers` and `_redirects` files next to the built pages.
  *
- *   _headers    the security headers from static-headers.ts, long caching for /_astro files,
- *               and noindex on the *.workers.dev test address
+ *   _headers    the security headers from static-headers.ts and long caching for /_astro files
  *   _redirects  the redirects managed in Keystatic (Settings → Redirects)
  *
  * Must come after staticSecurityHeaders() in astro.config.mjs, because it reads _headers.json.
@@ -44,9 +43,6 @@ export default function cloudflareFiles(opts: { enabled: boolean }): AstroIntegr
           '',
           '/_astro/*',
           '  Cache-Control: public, max-age=31536000, immutable',
-          '',
-          'https://:project.:account.workers.dev/*',
-          '  X-Robots-Tag: noindex',
         ];
         fs.writeFileSync(new URL('_headers', dir), headers.join('\n') + '\n');
 
