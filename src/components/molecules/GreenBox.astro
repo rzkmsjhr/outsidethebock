@@ -3,6 +3,7 @@
  * Molecule: a photo that sticks out of its green box. The one place green sits behind
  * an image, so it always reads as a green screen with the content already dropped in.
  *
+ * A tall photo is cropped from the top, so heads stay in the picture.
  * `out` is the corner the photo leaves through.
  */
 import Crosses from '../atoms/Crosses.astro';
@@ -45,6 +46,6 @@ const { src, alt, out, ratio = '4 / 5', sizes, priority, class: className } = As
 <div class={cn(photoVariants({ out }), className)}>
   <div class={boxVariants({ out })}><Crosses class="inset-3" /></div>
   <div class="relative overflow-hidden" style={`aspect-ratio: ${ratio}`}>
-    <Media src={src} alt={alt} sizes={sizes} priority={priority} class="size-full object-cover" />
+    <Media src={src} alt={alt} sizes={sizes} priority={priority} class="size-full object-cover object-top" />
   </div>
 </div>

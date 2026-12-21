@@ -12,7 +12,7 @@
   "cover": "/src/assets/cases/life-after-football/on-set.jpg",
   "coverAlt": "Crew and players on a wooden deck during a Life After Football shoot",
   "gallery": [
-    { "image": "/src/assets/cases/life-after-football/interview.jpg", "alt": "Interview with a man in an Ajax shirt and a bright yellow jacket" },
+    { "image": "/src/assets/cases/life-after-football/interview.jpg", "alt": "Interview with a man in an Ajax shirt and a bright yellow jacket", "focus": "middle" },
     { "image": "/src/assets/cases/life-after-football/gassan.jpg", "alt": "Guests laughing around a table at a Gassan event" },
     { "image": "/src/assets/cases/life-after-football/dinner.jpg", "alt": "Guests in conversation at a dinner table" }
   ],

@@ -11,7 +11,7 @@ import { resolveImage } from '../../lib/media';
 import { cn } from '../../lib/cn';
 
 interface Props {
-  photos: ReadonlyArray<{ image: string | null; alt: string }>;
+  photos: ReadonlyArray<{ image: string | null; alt: string; focus?: string }>;
   label: string;
   sizes?: string;
   class?: string;
@@ -20,6 +20,7 @@ interface Props {
 const { label, sizes = '92vw', class: className } = Astro.props;
 const photos = Astro.props.photos.filter((photo) => resolveImage(photo.image));
 const many = photos.length > 1;
+const focus = (photo: { focus?: string }) => (photo.focus === 'middle' ? 'object-[50%_55%]' : 'object-[50%_30%]');
 const square = cn(buttonVariants({ variant: 'inverse', size: 'sm' }), 'size-12 px-0');
 const track = 'relative flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none]';
 ---
@@ -32,7 +33,7 @@ const track = 'relative flex snap-x snap-mandatory overflow-x-auto overscroll-x-
           {photos.map((photo, i) => (
             <li data-slide class="w-full shrink-0 snap-center">
               <button type="button" data-zoom={i} class="block w-full cursor-zoom-in focus-visible:-outline-offset-8 focus-visible:outline-white">
-                <Media src={photo.image} alt={photo.alt} sizes={sizes} class="aspect-[4/3] lg:aspect-[3/2] w-full object-cover object-[50%_30%]" />
+                <Media src={photo.image} alt={photo.alt} sizes={sizes} class={cn('aspect-[4/3] w-full object-cover lg:aspect-[3/2]', focus(photo))} />
                 <span class="sr-only">Open the photo large</span>
               </button>
             </li>
@@ -58,7 +59,7 @@ const track = 'relative flex snap-x snap-mandatory overflow-x-auto overscroll-x-
                 aria-current={i === 0 ? 'true' : undefined}
                 class="group relative block w-full"
               >
-                <Media src={photo.image} alt="" sizes="7rem" widths={[120, 240, 360]} class="aspect-[4/3] w-full object-cover object-[50%_30%]" />
+                <Media src={photo.image} alt="" sizes="7rem" widths={[120, 240, 360]} class={cn('aspect-[4/3] w-full object-cover', focus(photo))} />
                 <span class="absolute inset-0 border-brand-500 transition-[border-width] duration-150 group-hover:border-4 group-aria-[current=true]:border-[6px]"></span>
               </button>
             </li>

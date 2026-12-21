@@ -321,7 +321,19 @@ export default config({
         body: fields.text({ label: 'Story', multiline: true, description: 'Leave an empty line between paragraphs.' }),
         cover: image('Cover photo', 'cases'),
         coverAlt: alt('Cover photo description'),
-        gallery: fields.array(fields.object({ image: image('Photo', 'cases'), alt: alt() }), {
+        gallery: fields.array(fields.object({
+          image: image('Photo', 'cases'),
+          alt: alt(),
+          focus: fields.select({
+            label: 'Keep in view',
+            description: 'The slider cuts the top and bottom off tall photos. Choose Middle when the faces sit halfway down.',
+            options: [
+              { label: 'Upper part', value: 'upper' },
+              { label: 'Middle', value: 'middle' },
+            ],
+            defaultValue: 'upper',
+          }),
+        }), {
           label: 'More photos',
           itemLabel: (props) => props.fields.alt.value || 'Photo',
         }),

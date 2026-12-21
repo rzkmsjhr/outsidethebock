@@ -29,7 +29,7 @@ const cases = await getCases();
         {cases.map(({ slug, entry }, i) => (
           <li data-case={i} data-active={i === 0 ? '' : undefined}>
             <a href={`/work/${slug}/`} class="block w-full lg:py-[min(0.7rem,1svh)]">
-              <Media src={entry.cover} alt="" sizes="92vw" class="mb-4 aspect-[4/3] w-full object-cover object-[50%_30%] lg:hidden" />
+              <Media src={entry.cover} alt="" sizes="92vw" class="mb-4 aspect-[4/3] w-full object-cover object-top lg:hidden" />
               <Heading as="h3" size="lg" class="leading-none lg:text-[length:min(3.5rem,7svh)] lg:whitespace-nowrap">
                 <span data-mark>{entry.shortName || entry.name}</span>
               </Heading>
@@ -51,7 +51,7 @@ const cases = await getCases();
               sizes="36vw"
               data-shot={i}
               data-active={i === 0 ? '' : undefined}
-              class="absolute inset-0 size-full object-cover object-[50%_30%] opacity-0 data-active:opacity-100"
+              class="absolute inset-0 size-full object-cover object-top opacity-0 data-active:opacity-100"
             />
           ))}
         </div>
