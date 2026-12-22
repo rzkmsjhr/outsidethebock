@@ -164,6 +164,12 @@
     font-size: min(1em, calc(100cqi / var(--em)));
     letter-spacing: 0.012em; /* again, so it follows this size */
   }
+  [data-lockup][data-stacked] {
+    font-size: min(1em, calc(100cqi / var(--em-stack)));
+  }
+  [data-lockup][data-stacked] [data-stretch] {
+    display: block;
+  }
   @media (width < 40rem) {
     [data-lockup][data-long] {
       font-size: min(1em, calc(100cqi / var(--em-stack)));

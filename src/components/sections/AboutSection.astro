@@ -20,7 +20,7 @@ const { heading, body, image, alt = '' } = Astro.props;
   <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
     {image && <GreenBox src={image} alt={alt} ratio="1 / 1" out="bottom-right" sizes="(min-width: 1024px) 36vw, 92vw" class="lg:col-span-5" />}
     <div class="lg:col-span-7">
-      {heading && <Heading size="xl"><BreakoutText text={heading} /></Heading>}
+      {heading && <Heading size="xl"><BreakoutText text={heading} stacked /></Heading>}
       <div class="mt-6 max-w-xl space-y-4">
         {paragraphs(body).map((p, i) => <Text size={i === 0 ? 'lead' : 'body'} tone={i === 0 ? 'default' : 'muted'} class="text-pretty">{p}</Text>)}
       </div>
